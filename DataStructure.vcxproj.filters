@@ -13,32 +13,56 @@
       <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
       <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
     </Filter>
+    <Filter Include="头文件\LinearList">
+      <UniqueIdentifier>{7a5bd640-213b-4c67-8e00-2cb02b28d4ff}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="头文件\LinearList\SequentialList">
+      <UniqueIdentifier>{34def155-da67-4a63-bff1-47aee829be11}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="头文件\LinearList\DoubleLinkedList">
+      <UniqueIdentifier>{2cca0786-d128-443f-b07e-bdd97b0c33c7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="头文件\LinearList\SingleLinkedList">
+      <UniqueIdentifier>{a29c205b-3c06-48ad-b5ac-7003925affba}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="头文件\Stack">
+      <UniqueIdentifier>{11e331e2-83c1-40ae-b506-fd9e9ffac786}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="头文件\Stack\SequentialStack">
+      <UniqueIdentifier>{33a7daca-7977-4452-8eb5-a84a4c527402}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="main.cpp">
       <Filter>源文件</Filter>
     </ClCompile>
     <ClCompile Include="SingleLinkedList.inl">
-      <Filter>头文件</Filter>
+      <Filter>头文件\LinearList\SingleLinkedList</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="DoubleLinkedList.hpp">
-      <Filter>头文件</Filter>
-    </ClInclude>
-    <ClInclude Include="SequentialList.hpp">
-      <Filter>头文件</Filter>
+      <Filter>头文件\LinearList\DoubleLinkedList</Filter>
     </ClInclude>
     <ClInclude Include="SingleLinkedList.hpp">
-      <Filter>头文件</Filter>
+      <Filter>头文件\LinearList\SingleLinkedList</Filter>
+    </ClInclude>
+    <ClInclude Include="SequentialList.hpp">
+      <Filter>头文件\LinearList\SequentialList</Filter>
+    </ClInclude>
+    <ClInclude Include="SequentialStack.hpp">
+      <Filter>头文件\Stack\SequentialStack</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
-    <None Include="SequentialList.inl">
-      <Filter>头文件</Filter>
-    </None>
     <None Include="DoubleLinkedList.inl">
-      <Filter>头文件</Filter>
+      <Filter>头文件\LinearList\DoubleLinkedList</Filter>
+    </None>
+    <None Include="SequentialList.inl">
+      <Filter>头文件\LinearList\SequentialList</Filter>
+    </None>
+    <None Include="SequentialStack.inl">
+      <Filter>头文件\Stack\SequentialStack</Filter>
     </None>
   </ItemGroup>
 </Project>

@@ -54,9 +54,7 @@ bool SequentialList<T>::empty() const {
 	if (size_ == 0) {
 		return true;
 	}
-	else {
-		return false;
-	}
+	return false;
 }
 
 // 判断顺序表是否已满。
@@ -65,9 +63,7 @@ bool SequentialList<T>::full() const {
 	if (size_ == capacity_) {
 		return true;
 	}
-	else {
-		return false;
-	}
+	return false;
 }
 
 // 获取顺序表当前长度。

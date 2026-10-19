@@ -129,12 +129,14 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="DoubleLinkedList.hpp" />
+    <ClInclude Include="SequentialStack.hpp" />
     <ClInclude Include="SingleLinkedList.hpp" />
     <ClInclude Include="SequentialList.hpp" />
   </ItemGroup>
   <ItemGroup>
     <None Include="DoubleLinkedList.inl" />
     <None Include="SequentialList.inl" />
+    <None Include="SequentialStack.inl" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
