@@ -129,12 +129,14 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="DoubleLinkedList.hpp" />
+    <ClInclude Include="LinkedStack.hpp" />
     <ClInclude Include="SequentialStack.hpp" />
     <ClInclude Include="SingleLinkedList.hpp" />
     <ClInclude Include="SequentialList.hpp" />
   </ItemGroup>
   <ItemGroup>
     <None Include="DoubleLinkedList.inl" />
+    <None Include="LinkedStack.inl" />
     <None Include="SequentialList.inl" />
     <None Include="SequentialStack.inl" />
   </ItemGroup>

@@ -31,6 +31,9 @@
     <Filter Include="头文件\Stack\SequentialStack">
       <UniqueIdentifier>{33a7daca-7977-4452-8eb5-a84a4c527402}</UniqueIdentifier>
     </Filter>
+    <Filter Include="头文件\Stack\LinkedStack">
+      <UniqueIdentifier>{cbd0fc3a-5123-46ce-9988-2e3602814328}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="main.cpp">
@@ -53,6 +56,9 @@
     <ClInclude Include="SequentialStack.hpp">
       <Filter>头文件\Stack\SequentialStack</Filter>
     </ClInclude>
+    <ClInclude Include="LinkedStack.hpp">
+      <Filter>头文件\Stack\LinkedStack</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <None Include="DoubleLinkedList.inl">
@@ -63,6 +69,9 @@
     </None>
     <None Include="SequentialStack.inl">
       <Filter>头文件\Stack\SequentialStack</Filter>
+    </None>
+    <None Include="LinkedStack.inl">
+      <Filter>头文件\Stack\LinkedStack</Filter>
     </None>
   </ItemGroup>
 </Project>

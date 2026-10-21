@@ -135,13 +135,13 @@ const T& SequentialStack<T>::top() const {
 	return arr_[size_ - 1];
 }
 
-// 打印栈中所有元素（调试用），从栈底到栈顶。
+// 打印栈中所有元素（调试用）。
 template<typename T>
 void SequentialStack<T>::print() const {
 	std::cout << '[';
-	for (size_t i = 0; i < size_; i++) {
-		std::cout << arr_[i];
-		if (i < size_ - 1) {
+	for (size_t i = size_; i > 0; i--) {
+		std::cout << arr_[i - 1];
+		if (i > 1) {
 			std::cout << ", ";
 		}
 	}

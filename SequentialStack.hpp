@@ -121,7 +121,7 @@ public:
 	const T& top() const;
 
 	/**
-	 * @brief 打印栈中所有元素（调试用），从栈底到栈顶。
+	 * @brief 打印栈中所有元素（调试用）。
 	 */
 	void print() const;
 };
