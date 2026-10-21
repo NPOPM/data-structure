@@ -2,6 +2,7 @@
 
 #include "DoubleLinkedList.hpp"
 #include "SingleLinkedList.hpp"
+#include "CircularQueue.hpp"
 
 int main() {
 	std::cout << "========== 单向链表 ==========\n";
@@ -86,6 +87,63 @@ int main() {
 	catch (const std::out_of_range& e) {
 		std::cout << "catch: " << e.what() << '\n';
 	}
+
+	std::cout << "\n========== 循环队列 ==========\n";
+
+	CircularQueue<int> queue(3);
+	queue.print(); // []
+	std::cout << queue.empty() << ' ' << queue.full() << ' ' << queue.size() << '\n'; // 1 0 0
+
+	// 容量 3 的格子全部可用，装满三个才算满
+	queue.push(1);
+	queue.push(2);
+	queue.push(3);
+	queue.print(); // [1, 2, 3]
+	std::cout << queue.front() << ' ' << queue.back() << '\n'; // 1 3
+	std::cout << queue.push(4) << '\n';                        // 0
+	std::cout << queue.full() << ' ' << queue.size() << '\n';  // 1 3
+
+	// 出队后空出来的格子被后面的入队绕回利用
+	std::cout << queue.pop() << '\n';                          // 1
+	queue.push(4);
+	queue.print(); // [2, 3, 4]
+	std::cout << queue.front() << ' ' << queue.back() << '\n'; // 2 4
+
+	// 拷贝构造（环形布局原样复制）/ 拷贝赋值 / 自赋值
+	CircularQueue<int> queue_copy(queue);
+	queue_copy.print(); // [2, 3, 4]
+
+	CircularQueue<int> queue_assigned(3);
+	queue_assigned.push(9);
+	queue_assigned = queue;
+	queue_assigned.print(); // [2, 3, 4]
+
+	queue_assigned = queue_assigned;
+	queue_assigned.print(); // [2, 3, 4]
+
+	// 出队到空，再重新入队
+	while (queue.pop()) {
+	}
+	std::cout << queue.empty() << '\n'; // 1
+	std::cout << queue.pop() << '\n';   // 0
+	queue.push(7);
+	queue.print(); // [7]
+
+	queue.clear();
+	std::cout << queue.empty() << ' ' << queue.size() << '\n'; // 1 0
+
+	// 空队上的越界访问
+	try {
+		queue.front();
+	}
+	catch (const std::out_of_range& e) {
+		std::cout << "catch: " << e.what() << '\n';
+	}
+
+	// 容量 0 的队列：永远是满的，任何入队都失败
+	CircularQueue<int> zero(0);
+	std::cout << zero.full() << '\n';  // 1
+	std::cout << zero.push(0) << '\n'; // 0
 
 	return 0;
 }
