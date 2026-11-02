@@ -3,6 +3,7 @@
 #include "LinearList/DoubleLinkedList.hpp"
 #include "LinearList/SingleLinkedList.hpp"
 #include "Queue/CircularQueue.hpp"
+#include "String/SequentialString.hpp"
 
 int main() {
 	std::cout << "========== 单向链表 ==========\n";
@@ -144,6 +145,66 @@ int main() {
 	CircularQueue<int> zero(0);
 	std::cout << zero.full() << '\n';  // 1
 	std::cout << zero.push(0) << '\n'; // 0
+
+	std::cout << "\n========== 顺序串 ==========\n";
+
+	SequentialString str("hello world");
+	str.print();                                             // "hello world"
+	std::cout << str.size() << ' ' << str.capacity() << '\n'; // 11 11
+	std::cout << str.find(SequentialString("world")) << ' '   // 6
+	          << str.find('o') << '\n';                      // 4
+	std::cout << str.compare(SequentialString("hello")) << ' '      // 1（长串更大）
+	          << (str == SequentialString("hello world")) << '\n';  // 1
+
+	// 求子串：返回新串，容量等于实际取到的字符数
+	str.substr(6, 5).print(); // "world"
+	SequentialString part = str.substr(0, 5);
+	std::cout << part.capacity() << '\n'; // 5
+
+	// 连接、插入、删除：要预留容量才能变长
+	SequentialString text(20);
+	text.concat(SequentialString("abc"));
+	text.insert(3, SequentialString("def"));
+	text.print(); // "abcdef"
+	text.erase(1, 2);
+	text.print(); // "adef"
+
+	// 替换：换掉所有不重叠的出现，返回是否成功
+	SequentialString rep(20);
+	rep.concat(SequentialString("a-b-c"));
+	std::cout << rep.replace(SequentialString("-"), SequentialString("+")) << '\n'; // 1
+	rep.print(); // "a+b+c"
+
+	// 容量不足：失败返回 false，原串不变
+	SequentialString tight(3);
+	tight.concat(SequentialString("abc"));
+	std::cout << tight.concat(SequentialString("d")) << ' '; // 0
+	std::cout << tight.replace(SequentialString("a"), SequentialString("xy")) << '\n'; // 0
+	tight.print(); // "abc"
+
+	// 拷贝构造 / 拷贝赋值 / 自赋值
+	SequentialString str_copy(text);
+	str_copy.print(); // "adef"
+	str_copy.at(0) = 'A';
+	text.print();     // "adef"（深拷贝，互不影响）
+	str_copy.print(); // "Adef"
+
+	SequentialString str_assigned(8);
+	str_assigned = text;
+	str_assigned.print(); // "adef"
+	str_assigned = str_assigned;
+	str_assigned.print(); // "adef"
+
+	// 空串与越界访问
+	SequentialString empty(4);
+	empty.print();                                             // ""
+	std::cout << empty.size() << ' ' << empty.empty() << '\n'; // 0 1
+	try {
+		empty.at(0);
+	}
+	catch (const std::out_of_range& e) {
+		std::cout << "catch: " << e.what() << '\n';
+	}
 
 	return 0;
 }
