@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup Label="ProjectConfigurations">
     <ProjectConfiguration Include="Debug|Win32">
@@ -77,6 +77,7 @@
       <SDLCheck>true</SDLCheck>
       <PreprocessorDefinitions>WIN32;_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
+      <AdditionalIncludeDirectories>$(ProjectDir)include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
@@ -91,6 +92,7 @@
       <SDLCheck>true</SDLCheck>
       <PreprocessorDefinitions>WIN32;NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
+      <AdditionalIncludeDirectories>$(ProjectDir)include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
@@ -103,6 +105,7 @@
       <SDLCheck>true</SDLCheck>
       <PreprocessorDefinitions>_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
+      <AdditionalIncludeDirectories>$(ProjectDir)include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
@@ -117,6 +120,7 @@
       <SDLCheck>true</SDLCheck>
       <PreprocessorDefinitions>NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
+      <AdditionalIncludeDirectories>$(ProjectDir)include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
@@ -124,25 +128,25 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClCompile Include="SingleLinkedList.inl" />
-    <ClCompile Include="main.cpp" />
+    <ClCompile Include="src\main.cpp" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="CircularQueue.hpp" />
-    <ClInclude Include="DoubleLinkedList.hpp" />
-    <ClInclude Include="LinkedQueue.hpp" />
-    <ClInclude Include="LinkedStack.hpp" />
-    <ClInclude Include="SequentialStack.hpp" />
-    <ClInclude Include="SingleLinkedList.hpp" />
-    <ClInclude Include="SequentialList.hpp" />
+    <ClInclude Include="include\LinearList\DoubleLinkedList.hpp" />
+    <ClInclude Include="include\LinearList\SequentialList.hpp" />
+    <ClInclude Include="include\LinearList\SingleLinkedList.hpp" />
+    <ClInclude Include="include\Queue\CircularQueue.hpp" />
+    <ClInclude Include="include\Queue\LinkedQueue.hpp" />
+    <ClInclude Include="include\Stack\LinkedStack.hpp" />
+    <ClInclude Include="include\Stack\SequentialStack.hpp" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="CircularQueue.inl" />
-    <None Include="DoubleLinkedList.inl" />
-    <None Include="LinkedQueue.inl" />
-    <None Include="LinkedStack.inl" />
-    <None Include="SequentialList.inl" />
-    <None Include="SequentialStack.inl" />
+    <None Include="include\LinearList\DoubleLinkedList.inl" />
+    <None Include="include\LinearList\SequentialList.inl" />
+    <None Include="include\LinearList\SingleLinkedList.inl" />
+    <None Include="include\Queue\CircularQueue.inl" />
+    <None Include="include\Queue\LinkedQueue.inl" />
+    <None Include="include\Stack\LinkedStack.inl" />
+    <None Include="include\Stack\SequentialStack.inl" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

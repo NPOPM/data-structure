@@ -1,21 +1,21 @@
-#pragma once
+ï»¿#pragma once
 
 #include "CircularQueue.hpp"
 
-// ¹¹ÔìÒ»¸ö¿Õ¶ÓÁĞ£¬·ÖÅäÖ¸¶¨ÈİÁ¿µÄ´æ´¢¿Õ¼ä¡£
+// æ„é€ ä¸€ä¸ªç©ºé˜Ÿåˆ—ï¼Œåˆ†é…æŒ‡å®šå®¹é‡çš„å­˜å‚¨ç©ºé—´ã€‚
 template<typename T>
 CircularQueue<T>::CircularQueue(size_t queue_size)
 	: capacity_(queue_size), front_(0), size_(0), arr_(new T[queue_size]) {
 
 }
 
-// Îö¹¹¶ÓÁĞ£¬ÊÍ·Å¶¯Ì¬Êı×éÄÚ´æ¡£
+// ææ„é˜Ÿåˆ—ï¼Œé‡Šæ”¾åŠ¨æ€æ•°ç»„å†…å­˜ã€‚
 template<typename T>
 CircularQueue<T>::~CircularQueue() {
 	delete[] arr_;
 }
 
-// ¿½±´¹¹Ôì£¬Éî¿½±´ÁíÒ»¸öÑ­»·¶ÓÁĞ¡£
+// æ‹·è´æ„é€ ï¼Œæ·±æ‹·è´å¦ä¸€ä¸ªå¾ªç¯é˜Ÿåˆ—ã€‚
 template<typename T>
 CircularQueue<T>::CircularQueue(const CircularQueue& other)
 	: capacity_(other.capacity_), front_(other.front_), size_(other.size_), arr_(new T[capacity_]) {
@@ -24,21 +24,21 @@ CircularQueue<T>::CircularQueue(const CircularQueue& other)
 	}
 }
 
-// ¿½±´¸³Öµ£¬Éî¿½±´ÁíÒ»¸öÑ­»·¶ÓÁĞµÄÄÚÈİ¡£
+// æ‹·è´èµ‹å€¼ï¼Œæ·±æ‹·è´å¦ä¸€ä¸ªå¾ªç¯é˜Ÿåˆ—çš„å†…å®¹ã€‚
 template<typename T>
 CircularQueue<T>& CircularQueue<T>::operator=(const CircularQueue& other) {
-	// ×Ô¸³Öµ¼ì²â
+	// è‡ªèµ‹å€¼æ£€æµ‹
 	if (this == &other) {
 		return *this;
 	}
 
-	// ·ÖÅäĞÂÄÚ´æ£¬È»ºó½«otherµÄÖµ¸³¸øthis
+	// åˆ†é…æ–°å†…å­˜ï¼Œç„¶åå°†otherçš„å€¼èµ‹ç»™this
 	T* new_arr = new T[other.capacity_];
 	for (size_t i = 0; i < other.capacity_; i++) {
 		new_arr[i] = other.arr_[i];
 	}
 
-	// ÊÍ·Å¾ÉÄÚ´æ£¬È»ºó½«arr_Ö¸ÏòĞÂÄÚ´æ
+	// é‡Šæ”¾æ—§å†…å­˜ï¼Œç„¶åå°†arr_æŒ‡å‘æ–°å†…å­˜
 	delete[] arr_;
 	arr_ = new_arr;
 
@@ -49,75 +49,69 @@ CircularQueue<T>& CircularQueue<T>::operator=(const CircularQueue& other) {
 	return *this;
 }
 
-// ÅĞ¶Ï¶ÓÁĞÊÇ·ñÎª¿Õ¡£
+// åˆ¤æ–­é˜Ÿåˆ—æ˜¯å¦ä¸ºç©ºã€‚
 template<typename T>
 bool CircularQueue<T>::empty() const {
-	if (size_ == 0) {
-		return true;
-	}
-	return false;
+	return size_ == 0;
 }
 
-// ÅĞ¶Ï¶ÓÁĞÊÇ·ñÒÑÂú¡£
+// åˆ¤æ–­é˜Ÿåˆ—æ˜¯å¦å·²æ»¡ã€‚
 template<typename T>
 bool CircularQueue<T>::full() const {
-	if (size_ == capacity_) {
-		return true;
-	}
-	return false;
+	return size_ == capacity_;
 }
 
-// »ñÈ¡¶ÓÁĞÖĞµ±Ç°ÔªËØ¸öÊı¡£
+// è·å–é˜Ÿåˆ—ä¸­å½“å‰å…ƒç´ ä¸ªæ•°ã€‚
 template<typename T>
 size_t CircularQueue<T>::size() const {
 	return size_;
 }
 
-// »ñÈ¡¶ÓÁĞµÄ×î´óÈİÁ¿¡£
+// è·å–é˜Ÿåˆ—çš„æœ€å¤§å®¹é‡ã€‚
 template<typename T>
 size_t CircularQueue<T>::capacity() const {
 	return capacity_;
 }
 
-// Çå¿Õ¶ÓÁĞ£¬½«ÔªËØ¸öÊıÖÃÎª 0£¨²»ÊÍ·ÅÄÚ´æ£©¡£
+// æ¸…ç©ºé˜Ÿåˆ—ï¼Œå°†å…ƒç´ ä¸ªæ•°ç½®ä¸º 0ï¼ˆä¸é‡Šæ”¾å†…å­˜ï¼‰ã€‚
 template<typename T>
 void CircularQueue<T>::clear() {
 	size_ = 0;
 	front_ = 0;
 }
 
-// Èë¶Ó£¬°ÑÔªËØ·Åµ½¶ÓÎ²¡£
+// å…¥é˜Ÿï¼ŒæŠŠå…ƒç´ æ”¾åˆ°é˜Ÿå°¾ã€‚
 template<typename T>
 bool CircularQueue<T>::push(const T& value) {
-	// ¼ì²é¶ÓÁĞÊÇ·ñÒÑÂú
+	// æ£€æŸ¥é˜Ÿåˆ—æ˜¯å¦å·²æ»¡
 	if (size_ == capacity_) {
 		return false;
 	}
 
-	// ½«ÔªËØ·Åµ½¶ÓÎ²
+	// å°†å…ƒç´ æ”¾åˆ°é˜Ÿå°¾
 	arr_[(front_ + size_) % capacity_] = value;
 	size_++;
 	return true;
 }
 
-// ³ö¶Ó£¬É¾³ı¶ÓÍ·ÔªËØ£¬O(1)¡£
+// å‡ºé˜Ÿï¼Œåˆ é™¤é˜Ÿå¤´å…ƒç´ ï¼ŒO(1)ã€‚
 template<typename T>
 bool CircularQueue<T>::pop() {
-	// ¼ì²é¶ÓÁĞÊÇ·ñÎª¿Õ
+	// æ£€æŸ¥é˜Ÿåˆ—æ˜¯å¦ä¸ºç©º
 	if (size_ == 0) {
 		return false;
 	}
 
-	// ½«¶ÓÊ×ÔªËØ³ö¶Ó
+	// å°†é˜Ÿé¦–å…ƒç´ å‡ºé˜Ÿ
 	front_ = (front_ + 1) % capacity_;
 	size_--;
 	return true;
 }
 
-// ·ÃÎÊ¶ÓÍ·ÔªËØ¡£
+// è®¿é—®é˜Ÿå¤´å…ƒç´ ã€‚
 template<typename T>
 T& CircularQueue<T>::front() {
-	// ¼ì²é¶ÓÁĞÊÇ·ñÎª¿Õ
+	// æ£€æŸ¥é˜Ÿåˆ—æ˜¯å¦ä¸ºç©º
 	if (size_ == 0) {
 		throw std::out_of_range("CircularQueue::front: empty queue");
 	}
@@ -125,10 +119,10 @@ T& CircularQueue<T>::front() {
 	return arr_[front_];
 }
 
-// ·ÃÎÊ¶ÓÍ·ÔªËØ£¨const °æ±¾£©¡£
+// è®¿é—®é˜Ÿå¤´å…ƒç´ ï¼ˆconst ç‰ˆæœ¬ï¼‰ã€‚
 template<typename T>
 const T& CircularQueue<T>::front() const {
-	// ¼ì²é¶ÓÁĞÊÇ·ñÎª¿Õ
+	// æ£€æŸ¥é˜Ÿåˆ—æ˜¯å¦ä¸ºç©º
 	if (size_ == 0) {
 		throw std::out_of_range("CircularQueue::front: empty queue");
 	}
@@ -136,10 +130,10 @@ const T& CircularQueue<T>::front() const {
 	return arr_[front_];
 }
 
-// ·ÃÎÊ¶ÓÎ²ÔªËØ¡£
+// è®¿é—®é˜Ÿå°¾å…ƒç´ ã€‚
 template<typename T>
 T& CircularQueue<T>::back() {
-	// ¼ì²é¶ÓÁĞÊÇ·ñÎª¿Õ
+	// æ£€æŸ¥é˜Ÿåˆ—æ˜¯å¦ä¸ºç©º
 	if (size_ == 0) {
 		throw std::out_of_range("CircularQueue::back: empty queue");
 	}
@@ -147,10 +141,10 @@ T& CircularQueue<T>::back() {
 	return arr_[(front_ + size_ - 1) % capacity_];
 }
 
-// ·ÃÎÊ¶ÓÎ²ÔªËØ£¨const °æ±¾£©¡£
+// è®¿é—®é˜Ÿå°¾å…ƒç´ ï¼ˆconst ç‰ˆæœ¬ï¼‰ã€‚
 template<typename T>
 const T& CircularQueue<T>::back() const {
-	// ¼ì²é¶ÓÁĞÊÇ·ñÎª¿Õ
+	// æ£€æŸ¥é˜Ÿåˆ—æ˜¯å¦ä¸ºç©º
 	if (size_ == 0) {
 		throw std::out_of_range("CircularQueue::back: empty queue");
 	}
@@ -158,7 +152,7 @@ const T& CircularQueue<T>::back() const {
 	return arr_[(front_ + size_ - 1) % capacity_];
 }
 
-// ´òÓ¡¶ÓÁĞÖĞËùÓĞÔªËØ£¨µ÷ÊÔÓÃ£©£¬´Ó¶ÓÍ·µ½¶ÓÎ²£¬Ò²¾ÍÊÇÔªËØ³ö¶ÓµÄË³Ğò¡£
+// æ‰“å°é˜Ÿåˆ—ä¸­æ‰€æœ‰å…ƒç´ ï¼ˆè°ƒè¯•ç”¨ï¼‰ï¼Œä»é˜Ÿå¤´åˆ°é˜Ÿå°¾ï¼Œä¹Ÿå°±æ˜¯å…ƒç´ å‡ºé˜Ÿçš„é¡ºåºã€‚
 template<typename T>
 void CircularQueue<T>::print() const {
 	std::cout << '[';

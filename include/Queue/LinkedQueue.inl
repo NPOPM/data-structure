@@ -1,15 +1,15 @@
-#pragma once 
+#pragma once
 
 #include "LinkedQueue.hpp"
 
-// ¹¹ÔìÒ»¸ö¿Õ¶ÓÁĞ£¨Í¬Ê±´´½¨Í·½áµã£¬rear_ Ö¸ÏòÍ·½áµã£©¡£
+// æ„é€ ä¸€ä¸ªç©ºé˜Ÿåˆ—ï¼ˆåŒæ—¶åˆ›å»ºå¤´ç»“ç‚¹ï¼Œrear_ æŒ‡å‘å¤´ç»“ç‚¹ï¼‰ã€‚
 template<typename T>
 LinkedQueue<T>::LinkedQueue()
 	: head_(new Node), rear_(head_), size_(0) {
 
 }
 
-// Îö¹¹¶ÓÁĞ£¬ÊÍ·Å°üÀ¨Í·½áµãÔÚÄÚµÄËùÓĞ½áµãÄÚ´æ¡£
+// ææ„é˜Ÿåˆ—ï¼Œé‡Šæ”¾åŒ…æ‹¬å¤´ç»“ç‚¹åœ¨å†…çš„æ‰€æœ‰ç»“ç‚¹å†…å­˜ã€‚
 template<typename T>
 LinkedQueue<T>::~LinkedQueue() {
 	Node* temp;
@@ -20,7 +20,7 @@ LinkedQueue<T>::~LinkedQueue() {
 	}
 }
 
-// ¿½±´¹¹Ôì£¬Éî¿½±´ÁíÒ»¸ö¶ÓÁĞµÄÈ«²¿½áµã£¨º¬Í·½áµã£©¡£
+// æ‹·è´æ„é€ ï¼Œæ·±æ‹·è´å¦ä¸€ä¸ªé˜Ÿåˆ—çš„å…¨éƒ¨ç»“ç‚¹ï¼ˆå«å¤´ç»“ç‚¹ï¼‰ã€‚
 template<typename T>
 LinkedQueue<T>::LinkedQueue(const LinkedQueue<T>& other)
 	: head_(new Node), rear_(head_), size_(0) {
@@ -32,29 +32,18 @@ LinkedQueue<T>::LinkedQueue(const LinkedQueue<T>& other)
 	}
 }
 
-// ¿½±´¸³Öµ£¬Éî¿½±´ÁíÒ»¸öÁ´¶ÓµÄÄÚÈİ¡£
+// æ‹·è´èµ‹å€¼ï¼Œæ·±æ‹·è´å¦ä¸€ä¸ªé“¾é˜Ÿçš„å†…å®¹ã€‚
 template<typename T>
 LinkedQueue<T>& LinkedQueue<T>::operator=(const LinkedQueue<T>& other) {
-	// ×Ô¸³Öµ¼ì²â
+	// è‡ªèµ‹å€¼æ£€æµ‹
 	if (this == &other) {
 		return *this;
 	}
 
-	// Çå¿Õµ±Ç°Á´¶Ó
-	Node* temp = head_->next_;
-	Node* t;
-	while (temp != nullptr) {
-		t = temp;
-		temp = temp->next_;
-		delete t;
-	}
-	head_->next_ = nullptr;
-	size_ = 0;
-	rear_ = head_;
-
-	// ¹¹ÔìĞÂ¶ÓÁĞ
-	for (temp = other.head_->next_; temp != nullptr; temp = temp->next_) {
-		Node* node = new Node(temp->data_);
+	// æ¸…ç©ºå½“å‰é“¾é˜Ÿï¼Œå†æ²¿ other çš„ next_ é€ä¸ªæ¥åœ¨ç»“å°¾
+	clear();
+	for (Node* ptr = other.head_->next_; ptr != nullptr; ptr = ptr->next_) {
+		Node* node = new Node(ptr->data_);
 		rear_->next_ = node;
 		rear_ = node;
 		size_++;
@@ -63,19 +52,19 @@ LinkedQueue<T>& LinkedQueue<T>::operator=(const LinkedQueue<T>& other) {
 	return *this;
 }
 
-// ÅĞ¶Ï¶ÓÁĞÊÇ·ñÎª¿Õ£¨Ö»ÓĞÍ·½áµã£©¡£
+// åˆ¤æ–­é˜Ÿåˆ—æ˜¯å¦ä¸ºç©ºï¼ˆåªæœ‰å¤´ç»“ç‚¹ï¼‰ã€‚
 template<typename T>
 bool LinkedQueue<T>::empty() const {
 	return head_ == rear_;
 }
 
-// »ñÈ¡¶ÓÁĞÖĞµ±Ç°ÔªËØ¸öÊı¡£
+// è·å–é˜Ÿåˆ—ä¸­å½“å‰å…ƒç´ ä¸ªæ•°ã€‚
 template<typename T>
 size_t LinkedQueue<T>::size() const {
 	return size_;
 }
 
-// Çå¿Õ¶ÓÁĞ£¬ÊÍ·ÅËùÓĞÊı¾İ½áµã£¨±£ÁôÍ·½áµã£©¡£
+// æ¸…ç©ºé˜Ÿåˆ—ï¼Œé‡Šæ”¾æ‰€æœ‰æ•°æ®ç»“ç‚¹ï¼ˆä¿ç•™å¤´ç»“ç‚¹ï¼‰ã€‚
 template<typename T>
 void LinkedQueue<T>::clear() {
 	Node* temp = head_->next_;
@@ -90,7 +79,7 @@ void LinkedQueue<T>::clear() {
 	rear_ = head_;
 }
 
-// Èë¶Ó£¬ÔÚ rear_ Ö®ºó½ÓÒ»¸öĞÂ½áµã£¬O(1)¡£
+// å…¥é˜Ÿï¼Œåœ¨ rear_ ä¹‹åæ¥ä¸€ä¸ªæ–°ç»“ç‚¹ï¼ŒO(1)ã€‚
 template<typename T>
 bool LinkedQueue<T>::push(const T& value) {
 	Node* node = new (std::nothrow) Node(value);
@@ -103,10 +92,10 @@ bool LinkedQueue<T>::push(const T& value) {
 	return true;
 }
 
-// ³ö¶Ó£¬Õªµô²¢ÊÍ·Å¶ÓÍ·½áµã£¬O(1)¡£
+// å‡ºé˜Ÿï¼Œæ‘˜æ‰å¹¶é‡Šæ”¾é˜Ÿå¤´ç»“ç‚¹ï¼ŒO(1)ã€‚
 template<typename T>
 bool LinkedQueue<T>::pop() {
-	// ¼ì²â¶ÓÁĞÊÇ·ñÎª¿Õ
+	// æ£€æµ‹é˜Ÿåˆ—æ˜¯å¦ä¸ºç©º
 	if (head_ == rear_) {
 		return false;
 	}
@@ -121,7 +110,7 @@ bool LinkedQueue<T>::pop() {
 	return true;
 }
 
-// ·ÃÎÊ¶ÓÍ·ÔªËØ¡£
+// è®¿é—®é˜Ÿå¤´å…ƒç´ ã€‚
 template<typename T>
 T& LinkedQueue<T>::front() {
 	if (head_ == rear_) {
@@ -130,7 +119,7 @@ T& LinkedQueue<T>::front() {
 	return head_->next_->data_;
 }
 
-// ·ÃÎÊ¶ÓÍ·ÔªËØ£¨const °æ±¾£©¡£
+// è®¿é—®é˜Ÿå¤´å…ƒç´ ï¼ˆconst ç‰ˆæœ¬ï¼‰ã€‚
 template<typename T>
 const T& LinkedQueue<T>::front() const {
 	if (head_ == rear_) {
@@ -139,7 +128,7 @@ const T& LinkedQueue<T>::front() const {
 	return head_->next_->data_;
 }
 
-// ·ÃÎÊ¶ÓÎ²ÔªËØ¡£
+// è®¿é—®é˜Ÿå°¾å…ƒç´ ã€‚
 template<typename T>
 T& LinkedQueue<T>::back() {
 	if (head_ == rear_) {
@@ -148,7 +137,7 @@ T& LinkedQueue<T>::back() {
 	return rear_->data_;
 }
 
-// ·ÃÎÊ¶ÓÎ²ÔªËØ£¨const °æ±¾£©¡£
+// è®¿é—®é˜Ÿå°¾å…ƒç´ ï¼ˆconst ç‰ˆæœ¬ï¼‰ã€‚
 template<typename T>
 const T& LinkedQueue<T>::back() const {
 	if (head_ == rear_) {
@@ -157,7 +146,7 @@ const T& LinkedQueue<T>::back() const {
 	return rear_->data_;
 }
 
-// ´òÓ¡¶ÓÁĞÖĞËùÓĞÔªËØ£¨µ÷ÊÔÓÃ£©£¬´Ó¶ÓÍ·µ½¶ÓÎ²£¬Ò²¾ÍÊÇÔªËØ³ö¶ÓµÄË³Ğò¡£
+// æ‰“å°é˜Ÿåˆ—ä¸­æ‰€æœ‰å…ƒç´ ï¼ˆè°ƒè¯•ç”¨ï¼‰ï¼Œä»é˜Ÿå¤´åˆ°é˜Ÿå°¾ï¼Œä¹Ÿå°±æ˜¯å…ƒç´ å‡ºé˜Ÿçš„é¡ºåºã€‚
 template<typename T>
 void LinkedQueue<T>::print() const {
 	std::cout << '[';

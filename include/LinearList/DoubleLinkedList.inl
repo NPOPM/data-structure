@@ -1,44 +1,44 @@
-#pragma once
+ï»¿#pragma once
 
 #include "DoubleLinkedList.hpp"
 
-// ¹¹ÔìÒ»¸ö¿ÕÁ´±í£¨Í¬Ê±´´½¨Í·½áµã£©¡£
+// æ„é€ ä¸€ä¸ªç©ºé“¾è¡¨ï¼ˆåŒæ—¶åˆ›å»ºå¤´ç»“ç‚¹ï¼‰ã€‚
 template<typename T>
 DoubleLinkedList<T>::DoubleLinkedList()
 	: head_(new Node), size_(0) {
 
 }
 
-// Îö¹¹Á´±í£¬ÊÍ·Å°üÀ¨Í·½áµãÔÚÄÚµÄËùÓĞ½áµãÄÚ´æ¡£
+// ææ„é“¾è¡¨ï¼Œé‡Šæ”¾åŒ…æ‹¬å¤´ç»“ç‚¹åœ¨å†…çš„æ‰€æœ‰ç»“ç‚¹å†…å­˜ã€‚
 template<typename T>
 DoubleLinkedList<T>::~DoubleLinkedList() {
-	// Ñ­»·ÊÍ·ÅËùÓĞÁ´±í½áµãµÄÄÚ´æ
+	// å¾ªç¯é‡Šæ”¾æ‰€æœ‰é“¾è¡¨ç»“ç‚¹çš„å†…å­˜
 	Node* temp;
 	while (head_->next_ != nullptr) {
 		temp = head_->next_;
 		head_->next_ = temp->next_;
 		delete temp;
 	}
-	// ÊÍ·ÅÉÚ±ø½áµã
+	// é‡Šæ”¾å“¨å…µç»“ç‚¹
 	delete head_;
 }
 
-// ¿½±´¹¹Ôì£¬Éî¿½±´ÁíÒ»ÌõÁ´±íµÄÈ«²¿½áµã£¨º¬Í·½áµã£©¡£
+// æ‹·è´æ„é€ ï¼Œæ·±æ‹·è´å¦ä¸€æ¡é“¾è¡¨çš„å…¨éƒ¨ç»“ç‚¹ï¼ˆå«å¤´ç»“ç‚¹ï¼‰ã€‚
 template<typename T>
 DoubleLinkedList<T>::DoubleLinkedList(const DoubleLinkedList& other)
 	: head_(new Node), size_(0) {
-	// ±éÀúotherµÄÃ¿Ò»¸öÁ´±í½áµã
+	// éå†otherçš„æ¯ä¸€ä¸ªé“¾è¡¨ç»“ç‚¹
 	for (Node* ptr = other.head_->next_; ptr != nullptr; ptr = ptr->next_) {
-		// ¹¹ÔìĞÂ½áµã
+		// æ„é€ æ–°ç»“ç‚¹
 		Node* node = new Node(ptr->data_);
-		// ÅĞ¿Õ
+		// åˆ¤ç©º
 		if (size_ == 0) {
 			head_->next_ = node;
 			head_->prev_ = node;
 			size_++;
 			continue;
 		}
-		// ½«ĞÂ½áµã½ÓÈëthisÁ´±í
+		// å°†æ–°ç»“ç‚¹æ¥å…¥thisé“¾è¡¨
 		node->prev_ = head_->prev_;
 		head_->prev_->next_ = node;
 		head_->prev_ = node;
@@ -46,36 +46,29 @@ DoubleLinkedList<T>::DoubleLinkedList(const DoubleLinkedList& other)
 	}
 }
 
-// ¿½±´¸³Öµ£¬Éî¿½±´ÁíÒ»ÌõÁ´±íµÄÄÚÈİ¡£
+// æ‹·è´èµ‹å€¼ï¼Œæ·±æ‹·è´å¦ä¸€æ¡é“¾è¡¨çš„å†…å®¹ã€‚
 template<typename T>
 DoubleLinkedList<T>& DoubleLinkedList<T>::operator=(const DoubleLinkedList& other) {
-	// ×Ô¸³Öµ¼ì²é
+	// è‡ªèµ‹å€¼æ£€æŸ¥
 	if (this == &other) {
 		return *this;
 	}
 
-	// Çå¿ÕÔ­Á´±í
-	Node* temp;
-	while (head_->next_ != nullptr) {
-		temp = head_->next_;
-		head_->next_ = temp->next_;
-		delete temp;
-	}
-	head_->prev_ = nullptr;
-	size_ = 0;
+	// æ¸…ç©ºåŸé“¾è¡¨ï¼ˆclear ä¼šä¸€å¹¶æŠŠå°¾æŒ‡é’ˆå’Œå…ƒç´ ä¸ªæ•°å¤ä½ï¼‰
+	clear();
 
-	// ¿½±´µÃµ½ĞÂÁ´±í
+	// æ‹·è´å¾—åˆ°æ–°é“¾è¡¨
 	for (Node* ptr = other.head_->next_; ptr != nullptr; ptr = ptr->next_) {
-		// ¹¹ÔìĞÂ½áµã
+		// æ„é€ æ–°ç»“ç‚¹
 		Node* node = new Node(ptr->data_);
-		// ÅĞ¿Õ
+		// åˆ¤ç©º
 		if (size_ == 0) {
 			head_->next_ = node;
 			head_->prev_ = node;
 			size_++;
 			continue;
 		}
-		// ½«ĞÂ½áµã½ÓÈëthisÁ´±í
+		// å°†æ–°ç»“ç‚¹æ¥å…¥thisé“¾è¡¨
 		node->prev_ = head_->prev_;
 		head_->prev_->next_ = node;
 		head_->prev_ = node;
@@ -85,25 +78,22 @@ DoubleLinkedList<T>& DoubleLinkedList<T>::operator=(const DoubleLinkedList& othe
 
 }
 
-// ÅĞ¶ÏÁ´±íÊÇ·ñÎª¿Õ£¨Ö»ÓĞÍ·½áµã£©¡£
+// åˆ¤æ–­é“¾è¡¨æ˜¯å¦ä¸ºç©ºï¼ˆåªæœ‰å¤´ç»“ç‚¹ï¼‰ã€‚
 template<typename T>
 bool DoubleLinkedList<T>::empty() const {
-	if (head_->next_ == nullptr) {
-		return true;
-	}
-	return false;
+	return head_->next_ == nullptr;
 }
 
-// »ñÈ¡Á´±íµ±Ç°³¤¶È¡£
+// è·å–é“¾è¡¨ä¸­å½“å‰å…ƒç´ ä¸ªæ•°ã€‚
 template<typename T>
 size_t DoubleLinkedList<T>::size() const {
 	return size_;
 }
 
-// Çå¿ÕÁ´±í£¬ÊÍ·ÅËùÓĞÊı¾İ½áµã£¨±£ÁôÍ·½áµã£©¡£
+// æ¸…ç©ºé“¾è¡¨ï¼Œé‡Šæ”¾æ‰€æœ‰æ•°æ®ç»“ç‚¹ï¼ˆä¿ç•™å¤´ç»“ç‚¹ï¼‰ã€‚
 template<typename T>
 void DoubleLinkedList<T>::clear() {
-	// Ñ­»·ÊÍ·ÅËùÓĞÁ´±í½áµã
+	// å¾ªç¯é‡Šæ”¾æ‰€æœ‰é“¾è¡¨ç»“ç‚¹
 	Node* temp;
 	while (head_->next_ != nullptr) {
 		temp = head_->next_;
@@ -114,15 +104,15 @@ void DoubleLinkedList<T>::clear() {
 	size_ = 0;
 }
 
-// ´øÔ½½ç¼ì²éµÄ·ÃÎÊÔªËØ£¬O(n)¡£
+// å¸¦è¶Šç•Œæ£€æŸ¥çš„è®¿é—®å…ƒç´ ï¼ŒO(n)ã€‚
 template<typename T>
 T& DoubleLinkedList<T>::at(size_t index) {
-	// Ô½½ç¼ì²é
+	// è¶Šç•Œæ£€æŸ¥
 	if (index >= size_) {
 		throw std::out_of_range("DoubleLinkedList::at: index out of range");
 	}
 
-	// ÕÒµ½indexÎ»ÖÃµÄ½áµã£¬²¢·µ»ØËüµÄÖµ
+	// æ‰¾åˆ°indexä½ç½®çš„ç»“ç‚¹ï¼Œå¹¶è¿”å›å®ƒçš„å€¼
 	Node* temp = head_->next_;
 	for (size_t i = 0; i < index; i++) {
 		temp = temp->next_;
@@ -130,15 +120,15 @@ T& DoubleLinkedList<T>::at(size_t index) {
 	return temp->data_;
 }
 
-// ´øÔ½½ç¼ì²éµÄ·ÃÎÊÔªËØ£¨const °æ±¾£©£¬O(n)¡£
+// å¸¦è¶Šç•Œæ£€æŸ¥çš„è®¿é—®å…ƒç´ ï¼ˆconst ç‰ˆæœ¬ï¼‰ï¼ŒO(n)ã€‚
 template<typename T>
 const T& DoubleLinkedList<T>::at(size_t index) const {
-	// Ô½½ç¼ì²é
+	// è¶Šç•Œæ£€æŸ¥
 	if (index >= size_) {
 		throw std::out_of_range("DoubleLinkedList::at: index out of range");
 	}
 
-	// ÕÒµ½indexÎ»ÖÃµÄ½áµã£¬²¢·µ»ØËüµÄÖµ
+	// æ‰¾åˆ°indexä½ç½®çš„ç»“ç‚¹ï¼Œå¹¶è¿”å›å®ƒçš„å€¼
 	const Node* temp = head_->next_;
 	for (size_t i = 0; i < index; i++) {
 		temp = temp->next_;
@@ -146,7 +136,7 @@ const T& DoubleLinkedList<T>::at(size_t index) const {
 	return temp->data_;
 }
 
-// ²éÕÒÖ¸¶¨ÖµµÄµÚÒ»¸öÆ¥ÅäÏî¡£
+// æŸ¥æ‰¾æŒ‡å®šå€¼çš„ç¬¬ä¸€ä¸ªåŒ¹é…é¡¹ã€‚
 template<typename T>
 int32_t DoubleLinkedList<T>::find(const T& target) const {
 	int32_t index = 0;
@@ -159,76 +149,76 @@ int32_t DoubleLinkedList<T>::find(const T& target) const {
 	return -1;
 }
 
-// ÔÚÁ´±íÎ²²¿²åÈëÒ»¸öÔªËØ£¬O(1)£¨Î²½áµãÓÉ head_->prev_ Ö±½ÓµÃµ½£©¡£
+// åœ¨é“¾è¡¨å°¾éƒ¨æ’å…¥ä¸€ä¸ªå…ƒç´ ï¼ŒO(1)ï¼ˆå°¾ç»“ç‚¹ç”± head_->prev_ ç›´æ¥å¾—åˆ°ï¼‰ã€‚
 template<typename T>
 void DoubleLinkedList<T>::push_back(const T& value) {
-	// ¹¹ÔìĞÂ½áµã
+	// æ„é€ æ–°ç»“ç‚¹
 	Node* node = new Node(value);
-	// Èç¹ûµ±Ç°Á´±íÎª¿Õ
+	// å¦‚æœå½“å‰é“¾è¡¨ä¸ºç©º
 	if (size_ == 0) {
 		head_->next_ = node;
 		head_->prev_ = node;
 	}
-	// ½«ĞÂ½áµã²åÈëÁ´±íÎ²²¿
+	// å°†æ–°ç»“ç‚¹æ’å…¥é“¾è¡¨å°¾éƒ¨
 	else {
 		node->prev_ = head_->prev_;
 		head_->prev_->next_ = node;
 		head_->prev_ = node;
 	}
 
-	// ²åÈë³É¹¦
+	// æ’å…¥æˆåŠŸ
 	size_++;
 }
 
-// ÔÚÁ´±íÍ·²¿²åÈëÒ»¸öÔªËØ£¨¼´²åÈëµ½µÚÒ»¸öÊı¾İ½áµãÖ®Ç°£©¡£
+// åœ¨é“¾è¡¨å¤´éƒ¨æ’å…¥ä¸€ä¸ªå…ƒç´ ï¼ˆå³æ’å…¥åˆ°ç¬¬ä¸€ä¸ªæ•°æ®ç»“ç‚¹ä¹‹å‰ï¼‰ã€‚
 template<typename T>
 void DoubleLinkedList<T>::push_front(const T& value) {
-	// ¹¹ÔìĞÂ½áµã
+	// æ„é€ æ–°ç»“ç‚¹
 	Node* node = new Node(value);
-	// Èç¹ûµ±Ç°Á´±íÎª¿Õ
+	// å¦‚æœå½“å‰é“¾è¡¨ä¸ºç©º
 	if (size_ == 0) {
 		head_->next_ = node;
 		head_->prev_ = node;
 	}
-	// ½«ĞÂ½áµã²åÈëÁ´±íÍ·²¿
+	// å°†æ–°ç»“ç‚¹æ’å…¥é“¾è¡¨å¤´éƒ¨
 	else {
 		node->next_ = head_->next_;
 		head_->next_->prev_ = node;
 		head_->next_ = node;
 	}
 
-	// ²åÈë³É¹¦
+	// æ’å…¥æˆåŠŸ
 	size_++;
 }
 
-// ÔÚÖ¸¶¨ÏÂ±êÎ»ÖÃ²åÈëÒ»¸öÔªËØ¡£
+// åœ¨æŒ‡å®šä¸‹æ ‡ä½ç½®æ’å…¥ä¸€ä¸ªå…ƒç´ ã€‚
 template<typename T>
 bool DoubleLinkedList<T>::insert(size_t index, const T& value) {
-	// Ô½½ç¼ì²é
+	// è¶Šç•Œæ£€æŸ¥
 	if (index > size_) {
 		return false;
 	}
 
-	// ¹¹ÔìĞÂ½áµã
+	// æ„é€ æ–°ç»“ç‚¹
 	Node* node = new Node(value);
-	// Èç¹ûµ±Ç°Á´±íÎª¿Õ
+	// å¦‚æœå½“å‰é“¾è¡¨ä¸ºç©º
 	if (size_ == 0) {
 		head_->next_ = node;
 		head_->prev_ = node;
 	}
-	// Í·²å
+	// å¤´æ’
 	else if (index == 0) {
 		node->next_ = head_->next_;
 		head_->next_->prev_ = node;
 		head_->next_ = node;
 	}
-	// Î²²å
+	// å°¾æ’
 	else if (index == size_) {
 		node->prev_ = head_->prev_;
 		head_->prev_->next_ = node;
 		head_->prev_ = node;
 	}
-	// ÆäËûÎ»ÖÃ
+	// å…¶ä»–ä½ç½®
 	else {
 		Node* temp = head_->next_;
 		for (size_t i = 0; i < index; i++) {
@@ -240,27 +230,27 @@ bool DoubleLinkedList<T>::insert(size_t index, const T& value) {
 		temp->prev_ = node;
 	}
 
-	// ²åÈë³É¹¦
+	// æ’å…¥æˆåŠŸ
 	size_++;
 	return true;
 }
 
-// É¾³ıÎ²²¿ÔªËØ£¬O(1)¡£
+// åˆ é™¤å°¾éƒ¨å…ƒç´ ï¼ŒO(1)ã€‚
 template<typename T>
 void DoubleLinkedList<T>::pop_back() {
-	// Èç¹ûÁ´±íÎª¿Õ£¬Ö±½Ó·µ»Ø
+	// å¦‚æœé“¾è¡¨ä¸ºç©ºï¼Œç›´æ¥è¿”å›
 	if (head_->next_ == nullptr) {
 		return;
 	}
 
 	Node* temp;
-	//Èç¹ûÁ´±íÖ»ÓĞÒ»¸ö½áµã
+	//å¦‚æœé“¾è¡¨åªæœ‰ä¸€ä¸ªç»“ç‚¹
 	if (size_ == 1) {
 		temp = head_->next_;
 		head_->next_ = nullptr;
 		head_->prev_ = nullptr;
 	}
-	// É¾µô×îºóÒ»¸ö½áµã
+	// åˆ æ‰æœ€åä¸€ä¸ªç»“ç‚¹
 	else {
 		temp = head_->prev_;
 		temp->prev_->next_ = nullptr;
@@ -268,26 +258,26 @@ void DoubleLinkedList<T>::pop_back() {
 	}
 	delete temp;
 
-	//É¾³ı³É¹¦
+	//åˆ é™¤æˆåŠŸ
 	size_--;
 }
 
-// É¾³ıÍ·²¿ÔªËØ£¬O(1)¡£
+// åˆ é™¤å¤´éƒ¨å…ƒç´ ï¼ŒO(1)ã€‚
 template<typename T>
 void DoubleLinkedList<T>::pop_front() {
-	// Èç¹ûÁ´±íÎª¿Õ£¬Ö±½Ó·µ»Ø
+	// å¦‚æœé“¾è¡¨ä¸ºç©ºï¼Œç›´æ¥è¿”å›
 	if (head_->next_ == nullptr) {
 		return;
 	}
 
 	Node* temp;
-	//Èç¹ûÁ´±íÖ»ÓĞÒ»¸ö½áµã
+	//å¦‚æœé“¾è¡¨åªæœ‰ä¸€ä¸ªç»“ç‚¹
 	if (size_ == 1) {
 		temp = head_->next_;
 		head_->next_ = nullptr;
 		head_->prev_ = nullptr;
 	}
-	//É¾µôµÚÒ»¸ö½áµã
+	//åˆ æ‰ç¬¬ä¸€ä¸ªç»“ç‚¹
 	else {
 		temp = head_->next_;
 		temp->next_->prev_ = nullptr;
@@ -295,38 +285,38 @@ void DoubleLinkedList<T>::pop_front() {
 	}
 	delete temp;
 
-	//É¾³ı³É¹¦
+	//åˆ é™¤æˆåŠŸ
 	size_--;
 }
 
-// É¾³ıÖ¸¶¨ÏÂ±êµÄÔªËØ¡£
+// åˆ é™¤æŒ‡å®šä¸‹æ ‡çš„å…ƒç´ ã€‚
 template<typename T>
 bool DoubleLinkedList<T>::erase(size_t index) {
-	// Ô½½ç¼ì²é
+	// è¶Šç•Œæ£€æŸ¥
 	if (index >= size_) {
 		return false;
 	}
 
 	Node* temp;
-	// Èç¹ûÁ´±íÖ»ÓĞÒ»¸ö½áµã
+	// å¦‚æœé“¾è¡¨åªæœ‰ä¸€ä¸ªç»“ç‚¹
 	if (size_ == 1) {
 		temp = head_->next_;
 		head_->next_ = nullptr;
 		head_->prev_ = nullptr;
 	}
-	// Èç¹ûÉ¾³ıÊ×½áµã
+	// å¦‚æœåˆ é™¤é¦–ç»“ç‚¹
 	else if (index == 0) {
 		temp = head_->next_;
 		temp->next_->prev_ = nullptr;
 		head_->next_ = temp->next_;
 	}
-	// Èç¹ûÉ¾³ıÎ²½áµã
+	// å¦‚æœåˆ é™¤å°¾ç»“ç‚¹
 	else if (index == size_ - 1) {
 		temp = head_->prev_;
 		temp->prev_->next_ = nullptr;
 		head_->prev_ = temp->prev_;
 	}
-	// Èç¹ûÉ¾³ıÆäËû½áµã
+	// å¦‚æœåˆ é™¤å…¶ä»–ç»“ç‚¹
 	else {
 		temp = head_->next_;
 		for (size_t i = 0; i < index; i++) {
@@ -337,12 +327,12 @@ bool DoubleLinkedList<T>::erase(size_t index) {
 	}
 	delete temp;
 
-	//É¾³ı³É¹¦
+	//åˆ é™¤æˆåŠŸ
 	size_--;
 	return true;
 }
 
-// ´òÓ¡Á´±íËùÓĞÔªËØ£¨µ÷ÊÔÓÃ£©¡£
+// æ‰“å°é“¾è¡¨æ‰€æœ‰å…ƒç´ ï¼ˆè°ƒè¯•ç”¨ï¼‰ã€‚
 template<typename T>
 void DoubleLinkedList<T>::print() const {
 	std::cout << '[';

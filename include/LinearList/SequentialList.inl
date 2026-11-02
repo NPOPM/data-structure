@@ -1,21 +1,21 @@
-#pragma once
+ï»¿#pragma once
 
 #include "SequentialList.hpp"
 
-// ¹¹ÔìË³Ğò±í£¬·ÖÅäÖ¸¶¨ÈİÁ¿µÄ´æ´¢¿Õ¼ä¡£
+// æ„é€ é¡ºåºè¡¨ï¼Œåˆ†é…æŒ‡å®šå®¹é‡çš„å­˜å‚¨ç©ºé—´ã€‚
 template<typename T>
 SequentialList<T>::SequentialList(size_t list_size)
 	: capacity_(list_size), size_(0), arr_(new T[list_size]) {
 
 }
 
-// Îö¹¹Ë³Ğò±í£¬ÊÍ·Å¶¯Ì¬Êı×éÄÚ´æ¡£
+// ææ„é¡ºåºè¡¨ï¼Œé‡Šæ”¾åŠ¨æ€æ•°ç»„å†…å­˜ã€‚
 template<typename T>
 SequentialList<T>::~SequentialList() {
 	delete[] arr_;
 }
 
-// ¿½±´¹¹Ôì£¬Éî¿½±´ÁíÒ»¸öË³Ğò±í¡£
+// æ‹·è´æ„é€ ï¼Œæ·±æ‹·è´å¦ä¸€ä¸ªé¡ºåºè¡¨ã€‚
 template<typename T>
 SequentialList<T>::SequentialList(const SequentialList& other)
 	: capacity_(other.capacity_), size_(other.size_), arr_(new T[other.capacity_]) {
@@ -24,21 +24,21 @@ SequentialList<T>::SequentialList(const SequentialList& other)
 	}
 }
 
-// ¿½±´¸³Öµ£¬Éî¿½±´ÁíÒ»¸öË³Ğò±íµÄÄÚÈİ¡£
+// æ‹·è´èµ‹å€¼ï¼Œæ·±æ‹·è´å¦ä¸€ä¸ªé¡ºåºè¡¨çš„å†…å®¹ã€‚
 template<typename T>
 SequentialList<T>& SequentialList<T>::operator=(const SequentialList& other) {
-	// ×Ô¸³Öµ¼ì²é
+	// è‡ªèµ‹å€¼æ£€æŸ¥
 	if (this == &other) {
 		return *this;
 	}
 
-	// ·ÖÅäĞÂÄÚ´æ£¬²¢½«otherÄÚµÄÖµ¸³¸øthis
+	// åˆ†é…æ–°å†…å­˜ï¼Œå¹¶å°†otherå†…çš„å€¼èµ‹ç»™this
 	T* new_arr = new T[other.capacity_];
 	for (size_t i = 0; i < other.size_; i++) {
 		new_arr[i] = other.arr_[i];
 	}
 
-	//ÊÍ·Å¾ÉÄÚ´æ£¬È»ºó½«arr_Ö¸ÏòĞÂµÄÄÚ´æ
+	//é‡Šæ”¾æ—§å†…å­˜ï¼Œç„¶åå°†arr_æŒ‡å‘æ–°çš„å†…å­˜
 	delete[] arr_;
 	arr_ = new_arr;
 
@@ -48,46 +48,40 @@ SequentialList<T>& SequentialList<T>::operator=(const SequentialList& other) {
 	return *this;
 }
 
-// ÅĞ¶ÏË³Ğò±íÊÇ·ñÎª¿Õ¡£
+// åˆ¤æ–­é¡ºåºè¡¨æ˜¯å¦ä¸ºç©ºã€‚
 template<typename T>
 bool SequentialList<T>::empty() const {
-	if (size_ == 0) {
-		return true;
-	}
-	return false;
+	return size_ == 0;
 }
 
-// ÅĞ¶ÏË³Ğò±íÊÇ·ñÒÑÂú¡£
+// åˆ¤æ–­é¡ºåºè¡¨æ˜¯å¦å·²æ»¡ã€‚
 template<typename T>
 bool SequentialList<T>::full() const {
-	if (size_ == capacity_) {
-		return true;
-	}
-	return false;
+	return size_ == capacity_;
 }
 
-// »ñÈ¡Ë³Ğò±íµ±Ç°³¤¶È¡£
+// è·å–é¡ºåºè¡¨ä¸­å½“å‰å…ƒç´ ä¸ªæ•°ã€‚
 template<typename T>
 size_t SequentialList<T>::size() const {
 	return size_;
 }
 
-// »ñÈ¡Ë³Ğò±í×î´óÈİÁ¿¡£
+// è·å–é¡ºåºè¡¨çš„æœ€å¤§å®¹é‡ã€‚
 template<typename T>
 size_t SequentialList<T>::capacity() const {
 	return capacity_;
 }
 
-// Çå¿ÕË³Ğò±í£¬½«µ±Ç°³¤¶ÈÖÃÎª 0£¨²»ÊÍ·ÅÄÚ´æ£©¡£
+// æ¸…ç©ºé¡ºåºè¡¨ï¼Œå°†å…ƒç´ ä¸ªæ•°ç½®ä¸º 0ï¼ˆä¸é‡Šæ”¾å†…å­˜ï¼‰ã€‚
 template<typename T>
 void SequentialList<T>::clear() {
 	size_ = 0;
 }
 
-// ´øÔ½½ç¼ì²éµÄ·ÃÎÊÔªËØ¡£
+// å¸¦è¶Šç•Œæ£€æŸ¥çš„è®¿é—®å…ƒç´ ã€‚
 template<typename T>
 T& SequentialList<T>::at(size_t index) {
-	// Ô½½ç¼ì²é£¬Ô½½çÅ×Òì³£
+	// è¶Šç•Œæ£€æŸ¥ï¼Œè¶Šç•ŒæŠ›å¼‚å¸¸
 	if (index >= size_) {
 		throw std::out_of_range("SequentialList::at: index out of range");
 	}
@@ -95,10 +89,10 @@ T& SequentialList<T>::at(size_t index) {
 	return arr_[index];
 }
 
-// ´øÔ½½ç¼ì²éµÄ·ÃÎÊÔªËØ£¨const °æ±¾£©¡£
+// å¸¦è¶Šç•Œæ£€æŸ¥çš„è®¿é—®å…ƒç´ ï¼ˆconst ç‰ˆæœ¬ï¼‰ã€‚
 template<typename T>
 const T& SequentialList<T>::at(size_t index) const {
-	// Ô½½ç¼ì²é£¬Ô½½çÅ×Òì³£
+	// è¶Šç•Œæ£€æŸ¥ï¼Œè¶Šç•ŒæŠ›å¼‚å¸¸
 	if (index >= size_) {
 		throw std::out_of_range("SequentialList::at: index out of range");
 	}
@@ -106,19 +100,19 @@ const T& SequentialList<T>::at(size_t index) const {
 	return arr_[index];
 }
 
-// ²»´øÔ½½ç¼ì²éµÄ·ÃÎÊÔªËØ¡£
+// ä¸å¸¦è¶Šç•Œæ£€æŸ¥çš„è®¿é—®å…ƒç´ ã€‚
 template<typename T>
 T& SequentialList<T>::operator[](size_t index) {
 	return arr_[index];
 }
 
-// ²»´øÔ½½ç¼ì²éµÄ·ÃÎÊÔªËØ£¨const °æ±¾£©¡£
+// ä¸å¸¦è¶Šç•Œæ£€æŸ¥çš„è®¿é—®å…ƒç´ ï¼ˆconst ç‰ˆæœ¬ï¼‰ã€‚
 template<typename T>
 const T& SequentialList<T>::operator[](size_t index) const {
 	return arr_[index];
 }
 
-// ²éÕÒÖ¸¶¨ÖµµÄµÚÒ»¸öÆ¥ÅäÏî¡£
+// æŸ¥æ‰¾æŒ‡å®šå€¼çš„ç¬¬ä¸€ä¸ªåŒ¹é…é¡¹ã€‚
 template<typename T>
 int32_t SequentialList<T>::find(const T& target) const {
 	for (size_t i = 0; i < size_; i++) {
@@ -129,43 +123,43 @@ int32_t SequentialList<T>::find(const T& target) const {
 	return -1;
 }
 
-// ÔÚË³Ğò±íÎ²²¿²åÈëÒ»¸öÔªËØ¡£
+// åœ¨é¡ºåºè¡¨å°¾éƒ¨æ’å…¥ä¸€ä¸ªå…ƒç´ ã€‚
 template<typename T>
 bool SequentialList<T>::push_back(const T& value) {
-	// Èç¹ûË³Ğò±íÒÑÂú£¬²åÈëÊ§°Ü
+	// å¦‚æœé¡ºåºè¡¨å·²æ»¡ï¼Œæ’å…¥å¤±è´¥
 	if (size_ == capacity_) {
 		return false;
 	}
-	// ½«value²åÈëarr_Ä©Î²
+	// å°†valueæ’å…¥arr_æœ«å°¾
 	arr_[size_] = value;
 
 	size_++;
 	return true;
 }
 
-// ÔÚÖ¸¶¨ÏÂ±êÎ»ÖÃ²åÈëÒ»¸öÔªËØ£¬ÆäºóÔªËØÍ³Ò»ºóÒÆ¡£
+// åœ¨æŒ‡å®šä¸‹æ ‡ä½ç½®æ’å…¥ä¸€ä¸ªå…ƒç´ ï¼Œå…¶åå…ƒç´ ç»Ÿä¸€åç§»ã€‚
 template<typename T>
 bool SequentialList<T>::insert(size_t index, const T& value) {
-	// Èç¹ûË³Ğò±íÒÑÂú£¬»òÕßindexÔ½½ç£¬Ôò²åÈëÊ§°Ü
+	// å¦‚æœé¡ºåºè¡¨å·²æ»¡ï¼Œæˆ–è€…indexè¶Šç•Œï¼Œåˆ™æ’å…¥å¤±è´¥
 	if (size_ == capacity_ || index > size_) {
 		return false;
 	}
 
-	//½«ÏÂ±êindex¼°ºóÃæµÄÔªËØºóÒÆÒ»Î»
+	//å°†ä¸‹æ ‡indexåŠåé¢çš„å…ƒç´ åç§»ä¸€ä½
 	for (size_t i = size_; i > index; i--) {
 		arr_[i] = arr_[i - 1];
 	}
-	//½«ÏÂ±êindexµÄÔªËØ¸³ÖµÎªvalue
+	//å°†ä¸‹æ ‡indexçš„å…ƒç´ èµ‹å€¼ä¸ºvalue
 	arr_[index] = value;
 
 	size_++;
 	return true;
 }
 
-// É¾³ıÎ²²¿ÔªËØ¡£
+// åˆ é™¤å°¾éƒ¨å…ƒç´ ã€‚
 template<typename T>
 bool SequentialList<T>::pop_back() {
-	// Èç¹ûË³Ğò±íÎª¿Õ£¬É¾³ıÊ§°Ü
+	// å¦‚æœé¡ºåºè¡¨ä¸ºç©ºï¼Œåˆ é™¤å¤±è´¥
 	if (size_ == 0) {
 		return false;
 	}
@@ -173,16 +167,16 @@ bool SequentialList<T>::pop_back() {
 	return true;
 }
 
-// É¾³ıÖ¸¶¨ÏÂ±êµÄÔªËØ£¬ÆäºóÔªËØÍ³Ò»Ç°ÒÆ¡£
+// åˆ é™¤æŒ‡å®šä¸‹æ ‡çš„å…ƒç´ ï¼Œå…¶åå…ƒç´ ç»Ÿä¸€å‰ç§»ã€‚
 template<typename T>
 bool SequentialList<T>::erase(size_t index) {
-	// Èç¹ûË³Ğò±íÎª¿Õ£¬»òindex²»ºÏ·¨£¬É¾³ıÊ§°Ü
-	// indexºÏ·¨·¶Î§ [0, size())
+	// å¦‚æœé¡ºåºè¡¨ä¸ºç©ºï¼Œæˆ–indexä¸åˆæ³•ï¼Œåˆ é™¤å¤±è´¥
+	// indexåˆæ³•èŒƒå›´ [0, size())
 	if (size_ == 0 || index >= size_) {
 		return false;
 	}
 
-	//½«ÏÂ±êindex+1¼°Ö®ºóµÄÔªËØÍùÇ°ÒÆÒ»Î»
+	//å°†ä¸‹æ ‡index+1åŠä¹‹åçš„å…ƒç´ å¾€å‰ç§»ä¸€ä½
 	for (size_t i = index + 1; i < size_; i++) {
 		arr_[i - 1] = arr_[i];
 	}
@@ -190,7 +184,7 @@ bool SequentialList<T>::erase(size_t index) {
 	return true;
 }
 
-// ´òÓ¡Ë³Ğò±íËùÓĞÔªËØ£¨µ÷ÊÔÓÃ£©¡£
+// æ‰“å°é¡ºåºè¡¨æ‰€æœ‰å…ƒç´ ï¼ˆè°ƒè¯•ç”¨ï¼‰ã€‚
 template<typename T>
 void SequentialList<T>::print() const {
 	std::cout << '[';

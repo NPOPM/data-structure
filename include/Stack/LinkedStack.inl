@@ -2,17 +2,17 @@
 
 #include "LinkedStack.hpp"
 
-// ¹¹ÔìÒ»¸ö¿ÕÕ»£¨Í¬Ê±´´½¨Í·½áµã£©¡£
+// æ„é€ ä¸€ä¸ªç©ºæ ˆï¼ˆåŒæ—¶åˆ›å»ºå¤´ç»“ç‚¹ï¼‰ã€‚
 template<typename T>
 LinkedStack<T>::LinkedStack()
 	: head_(new Node), size_(0) {
 
 }
 
-// Îö¹¹Õ»£¬ÊÍ·Å°üÀ¨Í·½áµãÔÚÄÚµÄËùÓĞ½áµãÄÚ´æ¡£
+// ææ„æ ˆï¼Œé‡Šæ”¾åŒ…æ‹¬å¤´ç»“ç‚¹åœ¨å†…çš„æ‰€æœ‰ç»“ç‚¹å†…å­˜ã€‚
 template<typename T>
 LinkedStack<T>::~LinkedStack() {
-	// Ñ­»·ÊÍ·ÅËùÓĞ½áµãÄÚ´æ
+	// å¾ªç¯é‡Šæ”¾æ‰€æœ‰ç»“ç‚¹å†…å­˜
 	Node* temp;
 	while (head_ != nullptr) {
 		temp = head_;
@@ -21,51 +21,34 @@ LinkedStack<T>::~LinkedStack() {
 	}
 }
 
-// ¿½±´¹¹Ôì£¬Éî¿½±´ÁíÒ»¸öÕ»µÄÈ«²¿½áµã£¨º¬Í·½áµã£©¡£
+// æ‹·è´æ„é€ ï¼Œæ·±æ‹·è´å¦ä¸€ä¸ªæ ˆçš„å…¨éƒ¨ç»“ç‚¹ï¼ˆå«å¤´ç»“ç‚¹ï¼‰ã€‚
 template<typename T>
 LinkedStack<T>::LinkedStack(const LinkedStack& other)
 	: head_(new Node), size_(0) {
-	Node* tail = nullptr;  // Î²Ö¸Õë
+	// æ²¿ other çš„ next_ é€ä¸ªæ¥åœ¨ç»“å°¾ï¼Œä¿æŒæ ˆåº•åˆ°æ ˆé¡¶çš„é¡ºåº
+	Node* tail = head_;
 	for (Node* ptr = other.head_->next_; ptr != nullptr; ptr = ptr->next_) {
 		Node* node = new Node(ptr->data_);
-		if (tail == nullptr) {  // µÚÒ»¸ö½áµã
-			head_->next_ = node;
-		}
-		else {
-			tail->next_ = node;
-		}
+		tail->next_ = node;
 		tail = node;
 		size_++;
 	}
 }
 
-// ¿½±´¸³Öµ£¬Éî¿½±´ÁíÒ»¸öÁ´Õ»µÄÄÚÈİ¡£
+// æ‹·è´èµ‹å€¼ï¼Œæ·±æ‹·è´å¦ä¸€ä¸ªé“¾æ ˆçš„å†…å®¹ã€‚
 template<typename T>
 LinkedStack<T>& LinkedStack<T>::operator=(const LinkedStack& other) {
-	// ×Ô¸³Öµ¼ì²â
+	// è‡ªèµ‹å€¼æ£€æµ‹
 	if (this == &other) {
 		return *this;
 	}
 
-	// Çå¿Õ¾ÉÕ»
-	Node* temp;
-	while (head_->next_ != nullptr) {
-		temp = head_->next_;
-		head_->next_ = temp->next_;
-		delete temp;
-	}
-	size_ = 0;
-
-	// ¿½±´µÃµ½ĞÂÕ»
-	Node* tail = nullptr;
+	// æ¸…ç©ºæ—§æ ˆï¼Œå†æ²¿ other çš„ next_ é€ä¸ªæ¥åœ¨ç»“å°¾
+	clear();
+	Node* tail = head_;
 	for (Node* ptr = other.head_->next_; ptr != nullptr; ptr = ptr->next_) {
 		Node* node = new Node(ptr->data_);
-		if (tail == nullptr) {
-			head_->next_ = node;
-		}
-		else {
-			tail->next_ = node;
-		}
+		tail->next_ = node;
 		tail = node;
 		size_++;
 	}
@@ -73,22 +56,19 @@ LinkedStack<T>& LinkedStack<T>::operator=(const LinkedStack& other) {
 	return *this;
 }
 
-// ÅĞ¶ÏÕ»ÊÇ·ñÎª¿Õ£¨Ö»ÓĞÍ·½áµã£©¡£
+// åˆ¤æ–­æ ˆæ˜¯å¦ä¸ºç©ºï¼ˆåªæœ‰å¤´ç»“ç‚¹ï¼‰ã€‚
 template<typename T>
 bool LinkedStack<T>::empty() const {
-	if (head_->next_ == nullptr) {
-		return true;
-	}
-	return false;
+	return head_->next_ == nullptr;
 }
 
-// »ñÈ¡Õ»ÖĞµ±Ç°ÔªËØ¸öÊı¡£
+// è·å–æ ˆä¸­å½“å‰å…ƒç´ ä¸ªæ•°ã€‚
 template<typename T>
 size_t LinkedStack<T>::size() const {
 	return size_;
 }
 
-// Çå¿ÕÕ»£¬ÊÍ·ÅËùÓĞÊı¾İ½áµã£¨±£ÁôÍ·½áµã£©¡£
+// æ¸…ç©ºæ ˆï¼Œé‡Šæ”¾æ‰€æœ‰æ•°æ®ç»“ç‚¹ï¼ˆä¿ç•™å¤´ç»“ç‚¹ï¼‰ã€‚
 template<typename T>
 void LinkedStack<T>::clear() {
 	Node* temp;
@@ -100,7 +80,7 @@ void LinkedStack<T>::clear() {
 	size_ = 0;
 }
 
-// Ñ¹Õ»£¬ÔÚ head_ Ö®ºó²åÈëÒ»¸öĞÂ½áµã£¬O(1)¡£
+// å‹æ ˆï¼Œåœ¨ head_ ä¹‹åæ’å…¥ä¸€ä¸ªæ–°ç»“ç‚¹ï¼ŒO(1)ã€‚
 template<typename T>
 bool LinkedStack<T>::push(const T& value) {
 	Node* node = new (std::nothrow) Node(value);
@@ -113,7 +93,7 @@ bool LinkedStack<T>::push(const T& value) {
 	return true;
 }
 
-// µ¯Õ»£¬Õªµô²¢ÊÍ·ÅÕ»¶¥½áµã£¬O(1)¡£
+// å¼¹æ ˆï¼Œæ‘˜æ‰å¹¶é‡Šæ”¾æ ˆé¡¶ç»“ç‚¹ï¼ŒO(1)ã€‚
 template<typename T>
 bool LinkedStack<T>::pop() {
 	if (head_->next_ == nullptr) {
@@ -127,7 +107,7 @@ bool LinkedStack<T>::pop() {
 	return true;
 }
 
-// ·ÃÎÊÕ»¶¥ÔªËØ¡£
+// è®¿é—®æ ˆé¡¶å…ƒç´ ã€‚
 template<typename T>
 T& LinkedStack<T>::top() {
 	if (head_->next_ == nullptr) {
@@ -136,7 +116,7 @@ T& LinkedStack<T>::top() {
 	return head_->next_->data_;
 }
 
-// ·ÃÎÊÕ»¶¥ÔªËØ£¨const °æ±¾£©¡£
+// è®¿é—®æ ˆé¡¶å…ƒç´ ï¼ˆconst ç‰ˆæœ¬ï¼‰ã€‚
 template<typename T>
 const T& LinkedStack<T>::top() const {
 	if (head_->next_ == nullptr) {
@@ -145,7 +125,7 @@ const T& LinkedStack<T>::top() const {
 	return head_->next_->data_;
 }
 
-// ´òÓ¡Õ»ÖĞËùÓĞÔªËØ£¨µ÷ÊÔÓÃ£©¡£
+// æ‰“å°æ ˆä¸­æ‰€æœ‰å…ƒç´ ï¼ˆè°ƒè¯•ç”¨ï¼‰ã€‚
 template<typename T>
 void LinkedStack<T>::print() const {
 	std::cout << '[';

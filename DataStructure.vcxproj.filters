@@ -1,98 +1,68 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
-    <Filter Include="源文件">
-      <UniqueIdentifier>{4FC737F1-C7A5-4376-A066-2A32D752A2FF}</UniqueIdentifier>
-      <Extensions>cpp;c;cc;cxx;c++;cppm;ixx;def;odl;idl;hpj;bat;asm;asmx</Extensions>
+    <Filter Include="src">
+      <UniqueIdentifier>{12954a56-91f2-4bcc-9de4-e93ea28fcee3}</UniqueIdentifier>
     </Filter>
-    <Filter Include="头文件">
-      <UniqueIdentifier>{93995380-89BD-4b04-88EB-625FBE52EBFB}</UniqueIdentifier>
-      <Extensions>h;hh;hpp;hxx;h++;hm;inl;inc;ipp;xsd</Extensions>
+    <Filter Include="LinearList">
+      <UniqueIdentifier>{4fd592f3-5570-4fad-a24c-f5b4b463550d}</UniqueIdentifier>
     </Filter>
-    <Filter Include="资源文件">
-      <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
-      <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
+    <Filter Include="Stack">
+      <UniqueIdentifier>{47f675eb-e0f0-4c8a-8d28-a2d2f4144b3f}</UniqueIdentifier>
     </Filter>
-    <Filter Include="头文件\LinearList">
-      <UniqueIdentifier>{7a5bd640-213b-4c67-8e00-2cb02b28d4ff}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="头文件\LinearList\SequentialList">
-      <UniqueIdentifier>{34def155-da67-4a63-bff1-47aee829be11}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="头文件\LinearList\DoubleLinkedList">
-      <UniqueIdentifier>{2cca0786-d128-443f-b07e-bdd97b0c33c7}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="头文件\LinearList\SingleLinkedList">
-      <UniqueIdentifier>{a29c205b-3c06-48ad-b5ac-7003925affba}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="头文件\Stack">
-      <UniqueIdentifier>{11e331e2-83c1-40ae-b506-fd9e9ffac786}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="头文件\Stack\SequentialStack">
-      <UniqueIdentifier>{33a7daca-7977-4452-8eb5-a84a4c527402}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="头文件\Stack\LinkedStack">
-      <UniqueIdentifier>{cbd0fc3a-5123-46ce-9988-2e3602814328}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="头文件\Queue">
-      <UniqueIdentifier>{4fbcc567-6ec6-4c33-b9a7-e925e3a6b251}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="头文件\Queue\CircularQueue">
-      <UniqueIdentifier>{6a8c409f-fe74-4d3b-9c16-202f5beafa83}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="头文件\Queue\LinkedQueue">
-      <UniqueIdentifier>{33de5a1f-ffc7-45db-9fad-3849d1f03352}</UniqueIdentifier>
+    <Filter Include="Queue">
+      <UniqueIdentifier>{bae577c3-b677-488a-b443-ba2a43201990}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="main.cpp">
-      <Filter>源文件</Filter>
-    </ClCompile>
-    <ClCompile Include="SingleLinkedList.inl">
-      <Filter>头文件\LinearList\SingleLinkedList</Filter>
+    <ClCompile Include="src\main.cpp">
+      <Filter>src</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="DoubleLinkedList.hpp">
-      <Filter>头文件\LinearList\DoubleLinkedList</Filter>
+    <ClInclude Include="include\LinearList\DoubleLinkedList.hpp">
+      <Filter>LinearList</Filter>
     </ClInclude>
-    <ClInclude Include="SingleLinkedList.hpp">
-      <Filter>头文件\LinearList\SingleLinkedList</Filter>
+    <ClInclude Include="include\LinearList\SequentialList.hpp">
+      <Filter>LinearList</Filter>
     </ClInclude>
-    <ClInclude Include="SequentialList.hpp">
-      <Filter>头文件\LinearList\SequentialList</Filter>
+    <ClInclude Include="include\LinearList\SingleLinkedList.hpp">
+      <Filter>LinearList</Filter>
     </ClInclude>
-    <ClInclude Include="SequentialStack.hpp">
-      <Filter>头文件\Stack\SequentialStack</Filter>
+    <ClInclude Include="include\Queue\CircularQueue.hpp">
+      <Filter>Queue</Filter>
     </ClInclude>
-    <ClInclude Include="LinkedStack.hpp">
-      <Filter>头文件\Stack\LinkedStack</Filter>
+    <ClInclude Include="include\Queue\LinkedQueue.hpp">
+      <Filter>Queue</Filter>
     </ClInclude>
-    <ClInclude Include="CircularQueue.hpp">
-      <Filter>头文件\Queue\CircularQueue</Filter>
+    <ClInclude Include="include\Stack\LinkedStack.hpp">
+      <Filter>Stack</Filter>
     </ClInclude>
-    <ClInclude Include="LinkedQueue.hpp">
-      <Filter>头文件\Queue\LinkedQueue</Filter>
+    <ClInclude Include="include\Stack\SequentialStack.hpp">
+      <Filter>Stack</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
-    <None Include="DoubleLinkedList.inl">
-      <Filter>头文件\LinearList\DoubleLinkedList</Filter>
+    <None Include="include\LinearList\DoubleLinkedList.inl">
+      <Filter>LinearList</Filter>
     </None>
-    <None Include="SequentialList.inl">
-      <Filter>头文件\LinearList\SequentialList</Filter>
+    <None Include="include\LinearList\SequentialList.inl">
+      <Filter>LinearList</Filter>
     </None>
-    <None Include="SequentialStack.inl">
-      <Filter>头文件\Stack\SequentialStack</Filter>
+    <None Include="include\LinearList\SingleLinkedList.inl">
+      <Filter>LinearList</Filter>
     </None>
-    <None Include="LinkedStack.inl">
-      <Filter>头文件\Stack\LinkedStack</Filter>
+    <None Include="include\Queue\CircularQueue.inl">
+      <Filter>Queue</Filter>
     </None>
-    <None Include="CircularQueue.inl">
-      <Filter>头文件\Queue\CircularQueue</Filter>
+    <None Include="include\Queue\LinkedQueue.inl">
+      <Filter>Queue</Filter>
     </None>
-    <None Include="LinkedQueue.inl">
-      <Filter>头文件\Queue\LinkedQueue</Filter>
+    <None Include="include\Stack\LinkedStack.inl">
+      <Filter>Stack</Filter>
+    </None>
+    <None Include="include\Stack\SequentialStack.inl">
+      <Filter>Stack</Filter>
     </None>
   </ItemGroup>
 </Project>

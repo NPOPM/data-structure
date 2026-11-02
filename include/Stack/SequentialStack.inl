@@ -1,21 +1,21 @@
-#pragma once
+ï»¿#pragma once
 
 #include "SequentialStack.hpp"
 
-// ¹¹ÔìË³ĞòÕ»£¬·ÖÅäÖ¸¶¨ÈİÁ¿µÄ´æ´¢¿Õ¼ä¡£
+// æ„é€ é¡ºåºæ ˆï¼Œåˆ†é…æŒ‡å®šå®¹é‡çš„å­˜å‚¨ç©ºé—´ã€‚
 template<typename T>
 SequentialStack<T>::SequentialStack(size_t stack_size)
 	: capacity_(stack_size), size_(0), arr_(new T[stack_size]) {
 
 }
 
-// Îö¹¹Ë³ĞòÕ»£¬ÊÍ·Å¶¯Ì¬Êı×éÄÚ´æ¡£
+// ææ„é¡ºåºæ ˆï¼Œé‡Šæ”¾åŠ¨æ€æ•°ç»„å†…å­˜ã€‚
 template<typename T>
 SequentialStack<T>::~SequentialStack() {
 	delete[] arr_;
 }
 
-// ¿½±´¹¹Ôì£¬Éî¿½±´ÁíÒ»¸öË³ĞòÕ»¡£
+// æ‹·è´æ„é€ ï¼Œæ·±æ‹·è´å¦ä¸€ä¸ªé¡ºåºæ ˆã€‚
 template<typename T>
 SequentialStack<T>::SequentialStack(const SequentialStack& other)
 	: capacity_(other.capacity_), size_(other.size_), arr_(new T[other.capacity_]) {
@@ -24,21 +24,21 @@ SequentialStack<T>::SequentialStack(const SequentialStack& other)
 	}
 }
 
-// ¿½±´¸³Öµ£¬Éî¿½±´ÁíÒ»¸öË³ĞòÕ»µÄÄÚÈİ¡£
+// æ‹·è´èµ‹å€¼ï¼Œæ·±æ‹·è´å¦ä¸€ä¸ªé¡ºåºæ ˆçš„å†…å®¹ã€‚
 template<typename T>
 SequentialStack<T>& SequentialStack<T>::operator=(const SequentialStack& other) {
-	// ×Ô¸³Öµ¼ì²é
+	// è‡ªèµ‹å€¼æ£€æŸ¥
 	if (this == &other) {
 		return *this;
 	}
 
-	// ·ÖÅäĞÂÄÚ´æ£¬È»ºó½«otherµÄÖµ¸³¸øthis
+	// åˆ†é…æ–°å†…å­˜ï¼Œç„¶åå°†otherçš„å€¼èµ‹ç»™this
 	T* new_arr = new T[other.capacity_];
 	for (size_t i = 0; i < other.size_; i++) {
 		new_arr[i] = other.arr_[i];
 	}
 
-	// ÊÍ·Å¾ÉÄÚ´æ£¬È»ºó½«arr_Ö¸ÏòĞÂµÄÄÚ´æ
+	// é‡Šæ”¾æ—§å†…å­˜ï¼Œç„¶åå°†arr_æŒ‡å‘æ–°çš„å†…å­˜
 	delete[] arr_;
 	arr_ = new_arr;
 
@@ -48,94 +48,88 @@ SequentialStack<T>& SequentialStack<T>::operator=(const SequentialStack& other) 
 	return *this;
 }
 
-// ÅĞ¶ÏÕ»ÊÇ·ñÎª¿Õ¡£
+// åˆ¤æ–­æ ˆæ˜¯å¦ä¸ºç©ºã€‚
 template<typename T>
 bool SequentialStack<T>::empty() const {
-	if (size_ == 0) {
-		return true;
-	}
-	return false;
+	return size_ == 0;
 }
 
-// ÅĞ¶ÏÕ»ÊÇ·ñÒÑÂú¡£
+// åˆ¤æ–­æ ˆæ˜¯å¦å·²æ»¡ã€‚
 template<typename T>
 bool SequentialStack<T>::full() const {
-	if (capacity_ == size_) {
-		return true;
-	}
-	return false;
+	return capacity_ == size_;
 }
 
-// »ñÈ¡Õ»ÖĞµ±Ç°ÔªËØ¸öÊı¡£
+// è·å–æ ˆä¸­å½“å‰å…ƒç´ ä¸ªæ•°ã€‚
 template<typename T>
 size_t SequentialStack<T>::size() const {
 	return size_;
 }
 
-// »ñÈ¡Õ»µÄ×î´óÈİÁ¿¡£
+// è·å–æ ˆçš„æœ€å¤§å®¹é‡ã€‚
 template<typename T>
 size_t SequentialStack<T>::capacity() const {
 	return capacity_;
 }
 
-// Çå¿ÕÕ»£¬½«ÔªËØ¸öÊıÖÃÎª 0£¨²»ÊÍ·ÅÄÚ´æ£©¡£
+// æ¸…ç©ºæ ˆï¼Œå°†å…ƒç´ ä¸ªæ•°ç½®ä¸º 0ï¼ˆä¸é‡Šæ”¾å†…å­˜ï¼‰ã€‚
 template<typename T>
 void SequentialStack<T>::clear() {
 	size_ = 0;
 }
 
-// Ñ¹Õ»£¬°ÑÔªËØ·Åµ½Õ»¶¥¡£
+// å‹æ ˆï¼ŒæŠŠå…ƒç´ æ”¾åˆ°æ ˆé¡¶ã€‚
 template<typename T>
 bool SequentialStack<T>::push(const T& value) {
-	// ÈôÕ»ÒÑÂú£¬Ñ¹Õ»Ê§°Ü
+	// è‹¥æ ˆå·²æ»¡ï¼Œå‹æ ˆå¤±è´¥
 	if (size_ == capacity_) {
 		return false;
 	}
 
-	// Ñ¹Õ»
+	// å‹æ ˆ
 	arr_[size_] = value;
 	size_++;
 	return true;
 }
 
-// µ¯Õ»£¬É¾³ıÕ»¶¥ÔªËØ¡£
+// å¼¹æ ˆï¼Œåˆ é™¤æ ˆé¡¶å…ƒç´ ã€‚
 template<typename T>
 bool SequentialStack<T>::pop() {
-	// ÈôÕ»Îª¿Õ£¬µ¯Õ»Ê§°Ü
+	// è‹¥æ ˆä¸ºç©ºï¼Œå¼¹æ ˆå¤±è´¥
 	if (size_ == 0) {
 		return false;
 	}
 
-	// µ¯Õ»
+	// å¼¹æ ˆ
 	size_--;
 	return true;
 }
 
-// ·ÃÎÊÕ»¶¥ÔªËØ¡£
+// è®¿é—®æ ˆé¡¶å…ƒç´ ã€‚
 template<typename T>
 T& SequentialStack<T>::top() {
-	// ÈôÕ»Îª¿Õ£¬Å×Òì³£
+	// è‹¥æ ˆä¸ºç©ºï¼ŒæŠ›å¼‚å¸¸
 	if (size_ == 0) {
 		throw std::out_of_range("SequentialStack::top: empty stack");
 	}
 
-	// ·µ»ØÕ»¶¥ÔªËØ
+	// è¿”å›æ ˆé¡¶å…ƒç´ 
 	return arr_[size_ - 1];
 }
 
-// ·ÃÎÊÕ»¶¥ÔªËØ£¨const °æ±¾£©¡£
+// è®¿é—®æ ˆé¡¶å…ƒç´ ï¼ˆconst ç‰ˆæœ¬ï¼‰ã€‚
 template<typename T>
 const T& SequentialStack<T>::top() const {
-	// ÈôÕ»Îª¿Õ£¬Å×Òì³£
+	// è‹¥æ ˆä¸ºç©ºï¼ŒæŠ›å¼‚å¸¸
 	if (size_ == 0) {
 		throw std::out_of_range("SequentialStack::top: empty stack");
 	}
 
-	//·µ»ØÕ»¶¥ÔªËØ
+	//è¿”å›æ ˆé¡¶å…ƒç´ 
 	return arr_[size_ - 1];
 }
 
-// ´òÓ¡Õ»ÖĞËùÓĞÔªËØ£¨µ÷ÊÔÓÃ£©¡£
+// æ‰“å°æ ˆä¸­æ‰€æœ‰å…ƒç´ ï¼ˆè°ƒè¯•ç”¨ï¼‰ã€‚
 template<typename T>
 void SequentialStack<T>::print() const {
 	std::cout << '[';

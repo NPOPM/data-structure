@@ -1,11 +1,11 @@
-#include <iostream>
+ï»¿#include <iostream>
 
-#include "DoubleLinkedList.hpp"
-#include "SingleLinkedList.hpp"
-#include "CircularQueue.hpp"
+#include "LinearList/DoubleLinkedList.hpp"
+#include "LinearList/SingleLinkedList.hpp"
+#include "Queue/CircularQueue.hpp"
 
 int main() {
-	std::cout << "========== µ¥ÏòÁ´±í ==========\n";
+	std::cout << "========== å•å‘é“¾è¡¨ ==========\n";
 
 	SingleLinkedList<int> single;
 	single.print(); // []
@@ -25,24 +25,24 @@ int main() {
 	SingleLinkedList<int> single_copy(single);
 	single_copy.print(); // [1, 99]
 
-	std::cout << "\n========== Ë«ÏòÁ´±í ==========\n";
+	std::cout << "\n========== åŒå‘é“¾è¡¨ ==========\n";
 
 	DoubleLinkedList<int> list;
 	list.print(); // []
 
-	// ¿Õ±íÉÏÈıÌõ²åÈëÂ·¾¶¶¼ÒªÄÜÓÃ
+	// ç©ºè¡¨ä¸Šä¸‰æ¡æ’å…¥è·¯å¾„éƒ½è¦èƒ½ç”¨
 	list.push_back(2);
 	list.push_front(1);
 	list.push_back(3);
 	list.insert(2, 99);
 	list.print(); // [1, 2, 99, 3]
 
-	// Í·Î²Á½¶Ë¶¼ÊÇ O(1)
+	// å¤´å°¾ä¸¤ç«¯éƒ½æ˜¯ O(1)
 	list.push_front(0);
 	list.push_back(4);
 	list.print(); // [0, 1, 2, 99, 3, 4]
 
-	// Ê×¡¢Î²¡¢ÖĞ¼ä¸÷É¾Ò»¸ö
+	// é¦–ã€å°¾ã€ä¸­é—´å„åˆ ä¸€ä¸ª
 	list.erase(0);
 	list.erase(list.size() - 1);
 	list.erase(2);
@@ -52,10 +52,10 @@ int main() {
 	std::cout << list.at(0) << ' ' << list.at(2) << '\n';       // 1 3
 	std::cout << list.find(2) << ' ' << list.find(100) << '\n'; // 1 -1
 
-	list.at(1) = 22; // Í¨¹ı at ĞŞ¸ÄÔªËØ
+	list.at(1) = 22; // é€šè¿‡ at ä¿®æ”¹å…ƒç´ 
 	list.print();    // [1, 22, 3]
 
-	// ¿½±´¹¹Ôì / ¿½±´¸³Öµ / ×Ô¸³Öµ
+	// æ‹·è´æ„é€  / æ‹·è´èµ‹å€¼ / è‡ªèµ‹å€¼
 	DoubleLinkedList<int> copy(list);
 	copy.print(); // [1, 22, 3]
 
@@ -67,7 +67,7 @@ int main() {
 	assigned = assigned;
 	assigned.print(); // [1, 22, 3]
 
-	// Öğ¸öÉ¾¿Õ£¬ÔÙ´Ó¿Õ±íÌî»Ø
+	// é€ä¸ªåˆ ç©ºï¼Œå†ä»ç©ºè¡¨å¡«å›
 	list.pop_back();
 	list.pop_front();
 	list.pop_back();
@@ -79,7 +79,7 @@ int main() {
 	list.clear();
 	list.print(); // []
 
-	// ¿Õ±íÉÏµÄÔ½½ç²Ù×÷
+	// ç©ºè¡¨ä¸Šçš„è¶Šç•Œæ“ä½œ
 	std::cout << list.insert(5, 0) << ' ' << list.erase(5) << '\n'; // 0 0
 	try {
 		list.at(0);
@@ -88,13 +88,13 @@ int main() {
 		std::cout << "catch: " << e.what() << '\n';
 	}
 
-	std::cout << "\n========== Ñ­»·¶ÓÁĞ ==========\n";
+	std::cout << "\n========== å¾ªç¯é˜Ÿåˆ— ==========\n";
 
 	CircularQueue<int> queue(3);
 	queue.print(); // []
 	std::cout << queue.empty() << ' ' << queue.full() << ' ' << queue.size() << '\n'; // 1 0 0
 
-	// ÈİÁ¿ 3 µÄ¸ñ×ÓÈ«²¿¿ÉÓÃ£¬×°ÂúÈı¸ö²ÅËãÂú
+	// å®¹é‡ 3 çš„æ ¼å­å…¨éƒ¨å¯ç”¨ï¼Œè£…æ»¡ä¸‰ä¸ªæ‰ç®—æ»¡
 	queue.push(1);
 	queue.push(2);
 	queue.push(3);
@@ -103,13 +103,13 @@ int main() {
 	std::cout << queue.push(4) << '\n';                        // 0
 	std::cout << queue.full() << ' ' << queue.size() << '\n';  // 1 3
 
-	// ³ö¶Óºó¿Õ³öÀ´µÄ¸ñ×Ó±»ºóÃæµÄÈë¶ÓÈÆ»ØÀûÓÃ
+	// å‡ºé˜Ÿåç©ºå‡ºæ¥çš„æ ¼å­è¢«åé¢çš„å…¥é˜Ÿç»•å›åˆ©ç”¨
 	std::cout << queue.pop() << '\n';                          // 1
 	queue.push(4);
 	queue.print(); // [2, 3, 4]
 	std::cout << queue.front() << ' ' << queue.back() << '\n'; // 2 4
 
-	// ¿½±´¹¹Ôì£¨»·ĞÎ²¼¾ÖÔ­Ñù¸´ÖÆ£©/ ¿½±´¸³Öµ / ×Ô¸³Öµ
+	// æ‹·è´æ„é€ ï¼ˆç¯å½¢å¸ƒå±€åŸæ ·å¤åˆ¶ï¼‰/ æ‹·è´èµ‹å€¼ / è‡ªèµ‹å€¼
 	CircularQueue<int> queue_copy(queue);
 	queue_copy.print(); // [2, 3, 4]
 
@@ -121,7 +121,7 @@ int main() {
 	queue_assigned = queue_assigned;
 	queue_assigned.print(); // [2, 3, 4]
 
-	// ³ö¶Óµ½¿Õ£¬ÔÙÖØĞÂÈë¶Ó
+	// å‡ºé˜Ÿåˆ°ç©ºï¼Œå†é‡æ–°å…¥é˜Ÿ
 	while (queue.pop()) {
 	}
 	std::cout << queue.empty() << '\n'; // 1
@@ -132,7 +132,7 @@ int main() {
 	queue.clear();
 	std::cout << queue.empty() << ' ' << queue.size() << '\n'; // 1 0
 
-	// ¿Õ¶ÓÉÏµÄÔ½½ç·ÃÎÊ
+	// ç©ºé˜Ÿä¸Šçš„è¶Šç•Œè®¿é—®
 	try {
 		queue.front();
 	}
@@ -140,7 +140,7 @@ int main() {
 		std::cout << "catch: " << e.what() << '\n';
 	}
 
-	// ÈİÁ¿ 0 µÄ¶ÓÁĞ£ºÓÀÔ¶ÊÇÂúµÄ£¬ÈÎºÎÈë¶Ó¶¼Ê§°Ü
+	// å®¹é‡ 0 çš„é˜Ÿåˆ—ï¼šæ°¸è¿œæ˜¯æ»¡çš„ï¼Œä»»ä½•å…¥é˜Ÿéƒ½å¤±è´¥
 	CircularQueue<int> zero(0);
 	std::cout << zero.full() << '\n';  // 1
 	std::cout << zero.push(0) << '\n'; // 0

@@ -1,18 +1,18 @@
-#pragma once
+ï»¿#pragma once
 
 #include "SingleLinkedList.hpp"
 
-// ¹¹ÔìÒ»¸ö¿ÕÁ´±í¡£
+// æ„é€ ä¸€ä¸ªç©ºé“¾è¡¨ã€‚
 template<typename T>
 SingleLinkedList<T>::SingleLinkedList()
 	: head_(nullptr), size_(0) {
 
 }
 
-// Îö¹¹Á´±í£¬ÊÍ·ÅËùÓĞ½ÚµãÄÚ´æ¡£
+// ææ„é“¾è¡¨ï¼Œé‡Šæ”¾æ‰€æœ‰ç»“ç‚¹å†…å­˜ã€‚
 template<typename T>
 SingleLinkedList<T>::~SingleLinkedList() {
-	// Ñ­»·ÊÍ·ÅËùÓĞ½áµãµÄÄÚ´æ
+	// å¾ªç¯é‡Šæ”¾æ‰€æœ‰ç»“ç‚¹çš„å†…å­˜
 	Node* temp;
 	while (head_ != nullptr) {
 		temp = head_;
@@ -21,44 +21,38 @@ SingleLinkedList<T>::~SingleLinkedList() {
 	}
 }
 
-// ¿½±´¹¹Ôì£¬Éî¿½±´ÁíÒ»ÌõÁ´±íµÄÈ«²¿½Úµã¡£
+// æ‹·è´æ„é€ ï¼Œæ·±æ‹·è´å¦ä¸€æ¡é“¾è¡¨çš„å…¨éƒ¨ç»“ç‚¹ã€‚
 template<typename T>
 SingleLinkedList<T>::SingleLinkedList(const SingleLinkedList& other)
 	: head_(nullptr), size_(0) {
 
-	Node* tail = nullptr;  // Î²Ö¸Õë£¬Ö¸Ïò¹¹Ôì³öµÄĞÂÁ´±íµÄÎ²½áµã
+	Node* tail = nullptr;  // å°¾æŒ‡é’ˆï¼ŒæŒ‡å‘æ„é€ å‡ºçš„æ–°é“¾è¡¨çš„å°¾ç»“ç‚¹
 	for (Node* ptr = other.head_; ptr != nullptr; ptr = ptr->next_) {
-		// µ±ptrÖ¸ÏòÁË½áµãÊ±£¬ÓÃ¸Ã½áµãµÄÊı¾İ¹¹ÔìĞÂ½áµã
+		// å½“ptræŒ‡å‘äº†ç»“ç‚¹æ—¶ï¼Œç”¨è¯¥ç»“ç‚¹çš„æ•°æ®æ„é€ æ–°ç»“ç‚¹
 		Node* node = new Node(ptr->data_);
-		if (tail == nullptr) {  // µÚÒ»¸ö½áµã
+		if (tail == nullptr) {  // ç¬¬ä¸€ä¸ªç»“ç‚¹
 			head_ = node;
 		}
 		else {
-			tail->next_ = node;  // Ô­À´µÄÎ²½áµãÖ¸ÏòĞÂ½áµã
+			tail->next_ = node;  // åŸæ¥çš„å°¾ç»“ç‚¹æŒ‡å‘æ–°ç»“ç‚¹
 		}
-		tail = node;  // ĞÂ½áµã³ÉÎªÁ´±íĞÂµÄÎ²½áµã
+		tail = node;  // æ–°ç»“ç‚¹æˆä¸ºé“¾è¡¨æ–°çš„å°¾ç»“ç‚¹
 		size_++;
 	}
 }
 
-// ¿½±´¸³Öµ£¬Éî¿½±´ÁíÒ»ÌõÁ´±íµÄÄÚÈİ¡£
+// æ‹·è´èµ‹å€¼ï¼Œæ·±æ‹·è´å¦ä¸€æ¡é“¾è¡¨çš„å†…å®¹ã€‚
 template<typename T>
 SingleLinkedList<T>& SingleLinkedList<T>::operator=(const SingleLinkedList& other) {
-	// ×Ô¸³Öµ¼ì²é
+	// è‡ªèµ‹å€¼æ£€æŸ¥
 	if (this == &other) {
 		return *this;
 	}
 
-	// Çå¿ÕÔ­Á´±í
-	Node* temp;
-	while (head_ != nullptr) {
-		temp = head_;
-		head_ = head_->next_;
-		delete temp;
-	}
-	size_ = 0;
+	// æ¸…ç©ºåŸé“¾è¡¨ï¼ˆclear ä¼šä¸€å¹¶æŠŠå…ƒç´ ä¸ªæ•°å¤ä½ï¼‰
+	clear();
 
-	// ¿½±´µÃµ½ĞÂÁ´±í
+	// æ‹·è´å¾—åˆ°æ–°é“¾è¡¨
 	Node* tail = nullptr;
 	for (Node* ptr = other.head_; ptr != nullptr; ptr = ptr->next_) {
 		Node* node = new Node(ptr->data_);
@@ -74,43 +68,40 @@ SingleLinkedList<T>& SingleLinkedList<T>::operator=(const SingleLinkedList& othe
 	return *this;
 }
 
-// ÅĞ¶ÏÁ´±íÊÇ·ñÎª¿Õ¡£
+// åˆ¤æ–­é“¾è¡¨æ˜¯å¦ä¸ºç©ºã€‚
 template<typename T>
 bool SingleLinkedList<T>::empty() const {
-	if (head_ == nullptr) {  // Á´±íÎª¿Õ
-		return true;
-	}
-	return false;
+	return head_ == nullptr;
 }
 
-// »ñÈ¡Á´±íµ±Ç°³¤¶È¡£
+// è·å–é“¾è¡¨ä¸­å½“å‰å…ƒç´ ä¸ªæ•°ã€‚
 template<typename T>
 size_t SingleLinkedList<T>::size() const {
 	return size_;
 }
 
-// Çå¿ÕÁ´±í£¬ÊÍ·ÅËùÓĞ½ÚµãÄÚ´æ¡£
+// æ¸…ç©ºé“¾è¡¨ï¼Œé‡Šæ”¾æ‰€æœ‰ç»“ç‚¹å†…å­˜ã€‚
 template<typename T>
 void SingleLinkedList<T>::clear() {
-	// Ñ­»·ÊÍ·ÅËùÓĞ½áµãÄÚ´æ
+	// å¾ªç¯é‡Šæ”¾æ‰€æœ‰ç»“ç‚¹å†…å­˜
 	Node* temp;
 	while (head_ != nullptr) {
 		temp = head_;
 		head_ = head_->next_;
 		delete temp;
-	}  // Ñ­»·½áÊøÊ±£¬Í·Ö¸ÕëÎª¿ÕÖ¸Õë
-	size_ = 0;  // Á´±í´óĞ¡ÖÃÎª0
+	}  // å¾ªç¯ç»“æŸæ—¶ï¼Œå¤´æŒ‡é’ˆä¸ºç©ºæŒ‡é’ˆ
+	size_ = 0;  // é“¾è¡¨å¤§å°ç½®ä¸º0
 }
 
-// ´øÔ½½ç¼ì²éµÄ·ÃÎÊÔªËØ£¬O(n)¡£
+// å¸¦è¶Šç•Œæ£€æŸ¥çš„è®¿é—®å…ƒç´ ï¼ŒO(n)ã€‚
 template<typename T>
 T& SingleLinkedList<T>::at(size_t index) {
-	// Ô½½ç¼ì²é
+	// è¶Šç•Œæ£€æŸ¥
 	if (index >= size_) {
 		throw std::out_of_range("SingleLinkedList::at: index out of range");
 	}
 
-	// ÕÒµ½indexÎ»ÖÃµÄ½áµã£¬²¢·µ»ØËüµÄÖµ
+	// æ‰¾åˆ°indexä½ç½®çš„ç»“ç‚¹ï¼Œå¹¶è¿”å›å®ƒçš„å€¼
 	Node* temp = head_;
 	for (size_t i = 0; i < index; i++) {
 		temp = temp->next_;
@@ -118,15 +109,15 @@ T& SingleLinkedList<T>::at(size_t index) {
 	return temp->data_;
 }
 
-// ´øÔ½½ç¼ì²éµÄ·ÃÎÊÔªËØ£¨const °æ±¾£©£¬O(n)¡£
+// å¸¦è¶Šç•Œæ£€æŸ¥çš„è®¿é—®å…ƒç´ ï¼ˆconst ç‰ˆæœ¬ï¼‰ï¼ŒO(n)ã€‚
 template<typename T>
 const T& SingleLinkedList<T>::at(size_t index) const {
-	// Ô½½ç¼ì²é
+	// è¶Šç•Œæ£€æŸ¥
 	if (index >= size_) {
 		throw std::out_of_range("SingleLinkedList::at: index out of range");
 	}
 
-	// ÕÒµ½indexÎ»ÖÃµÄ½áµã£¬²¢·µ»ØËüµÄÖµ
+	// æ‰¾åˆ°indexä½ç½®çš„ç»“ç‚¹ï¼Œå¹¶è¿”å›å®ƒçš„å€¼
 	const Node* temp = head_;
 	for (size_t i = 0; i < index; i++) {
 		temp = temp->next_;
@@ -134,7 +125,7 @@ const T& SingleLinkedList<T>::at(size_t index) const {
 	return temp->data_;
 }
 
-// ²éÕÒÖ¸¶¨ÖµµÄµÚÒ»¸öÆ¥ÅäÏî¡£
+// æŸ¥æ‰¾æŒ‡å®šå€¼çš„ç¬¬ä¸€ä¸ªåŒ¹é…é¡¹ã€‚
 template<typename T>
 int32_t SingleLinkedList<T>::find(const T& target) const {
 	int32_t index = 0;
@@ -147,17 +138,17 @@ int32_t SingleLinkedList<T>::find(const T& target) const {
 	return -1;
 }
 
-// ÔÚÁ´±íÎ²²¿²åÈëÒ»¸öÔªËØ¡£
+// åœ¨é“¾è¡¨å°¾éƒ¨æ’å…¥ä¸€ä¸ªå…ƒç´ ã€‚
 template<typename T>
 void SingleLinkedList<T>::push_back(const T& value) {
-	// ¹¹ÔìĞÂ½áµã
+	// æ„é€ æ–°ç»“ç‚¹
 	Node* node = new Node(value);
 
-	// Èç¹ûÁ´±íµ±Ç°Îª¿Õ£¬ÔòĞÂ½áµã×÷ÎªÍ·½áµã
+	// å¦‚æœé“¾è¡¨å½“å‰ä¸ºç©ºï¼Œåˆ™æ–°ç»“ç‚¹ä½œä¸ºå¤´ç»“ç‚¹
 	if (size_ == 0) {
 		head_ = node;
 	}
-	// Èç¹ûÁ´±íµ±Ç°·Ç¿Õ£¬Ôò°ÑĞÂ½áµã½ÓÔÚÎ²½áµãºóÃæ
+	// å¦‚æœé“¾è¡¨å½“å‰éç©ºï¼Œåˆ™æŠŠæ–°ç»“ç‚¹æ¥åœ¨å°¾ç»“ç‚¹åé¢
 	else {
 		Node* temp_ptr = head_;
 		while (temp_ptr->next_ != nullptr) {
@@ -168,60 +159,60 @@ void SingleLinkedList<T>::push_back(const T& value) {
 	size_++;
 }
 
-// ÔÚÁ´±íÍ·²¿²åÈëÒ»¸öÔªËØ¡£
+// åœ¨é“¾è¡¨å¤´éƒ¨æ’å…¥ä¸€ä¸ªå…ƒç´ ã€‚
 template<typename T>
 void SingleLinkedList<T>::push_front(const T& value) {
-	// ¹¹ÔìĞÂ½áµã
+	// æ„é€ æ–°ç»“ç‚¹
 	Node* node = new Node(value);
 
-	// ½«ĞÂ½áµã²åÈëÁ´±íÍ·²¿
+	// å°†æ–°ç»“ç‚¹æ’å…¥é“¾è¡¨å¤´éƒ¨
 	node->next_ = head_;
 	head_ = node;
 	size_++;
 }
 
-// ÔÚÖ¸¶¨ÏÂ±êÎ»ÖÃ²åÈëÒ»¸öÔªËØ¡£
+// åœ¨æŒ‡å®šä¸‹æ ‡ä½ç½®æ’å…¥ä¸€ä¸ªå…ƒç´ ã€‚
 template<typename T>
 bool SingleLinkedList<T>::insert(size_t index, const T& value) {
-	// indexÔ½½ç¼ì²é
+	// indexè¶Šç•Œæ£€æŸ¥
 	if (index > size_) {
 		return false;
 	}
 
-	// ¹¹ÔìĞÂ½áµã
+	// æ„é€ æ–°ç»“ç‚¹
 	Node* node = new Node(value);
 
-	// Í·²å
+	// å¤´æ’
 	if (index == 0) {
 		node->next_ = head_;
 		head_ = node;
 	}
 	else {
-		// ÕÒµ½index-1Î»ÖÃµÄ½áµã£¨Ç°Çı½Úµã£©
+		// æ‰¾åˆ°index-1ä½ç½®çš„ç»“ç‚¹ï¼ˆå‰é©±ç»“ç‚¹ï¼‰
 		Node* prev = head_;
 		for (size_t i = 0; i < index - 1; i++) {
 			prev = prev->next_;
 		}
-		// ²åÈëĞÂ½áµã
+		// æ’å…¥æ–°ç»“ç‚¹
 		node->next_ = prev->next_;
 		prev->next_ = node;
 	}
 
-	// ²åÈë³É¹¦
+	// æ’å…¥æˆåŠŸ
 	size_++;
 	return true;
 }
 
-// É¾³ıÎ²²¿ÔªËØ¡£
+// åˆ é™¤å°¾éƒ¨å…ƒç´ ã€‚
 template<typename T>
 void SingleLinkedList<T>::pop_back() {
 
-	// Èç¹ûÁ´±íÎª¿Õ£¬Ö±½Ó·µ»Ø
+	// å¦‚æœé“¾è¡¨ä¸ºç©ºï¼Œç›´æ¥è¿”å›
 	if (head_ == nullptr) {
 		return;
 	}
 
-	// Èç¹ûÁ´±íÖ»ÓĞÒ»¸ö½áµã£¬Ö±½ÓÉ¾µô£¬Í·Ö¸ÕëÖÃ¿Õ
+	// å¦‚æœé“¾è¡¨åªæœ‰ä¸€ä¸ªç»“ç‚¹ï¼Œç›´æ¥åˆ æ‰ï¼Œå¤´æŒ‡é’ˆç½®ç©º
 	if (head_->next_ == nullptr) {
 		delete head_;
 		head_ = nullptr;
@@ -229,7 +220,7 @@ void SingleLinkedList<T>::pop_back() {
 		return;
 	}
 
-	// ÕÒµ½µ¹ÊıµÚ¶ş¸ö½áµã
+	// æ‰¾åˆ°å€’æ•°ç¬¬äºŒä¸ªç»“ç‚¹
 	Node* prev = head_;
 	for (size_t i = 2; i < size_; i++) {
 		prev = prev->next_;
@@ -239,10 +230,10 @@ void SingleLinkedList<T>::pop_back() {
 	size_--;
 }
 
-// É¾³ıÍ·²¿ÔªËØ¡£
+// åˆ é™¤å¤´éƒ¨å…ƒç´ ã€‚
 template<typename T>
 void SingleLinkedList<T>::pop_front() {
-	// Èç¹ûÁ´±íÎª¿Õ£¬Ö±½Ó·µ»Ø
+	// å¦‚æœé“¾è¡¨ä¸ºç©ºï¼Œç›´æ¥è¿”å›
 	if (head_ == nullptr) {
 		return;
 	}
@@ -253,38 +244,38 @@ void SingleLinkedList<T>::pop_front() {
 	size_--;
 }
 
-// É¾³ıÖ¸¶¨ÏÂ±êµÄÔªËØ¡£
+// åˆ é™¤æŒ‡å®šä¸‹æ ‡çš„å…ƒç´ ã€‚
 template<typename T>
 bool SingleLinkedList<T>::erase(size_t index) {
-	// ¼ì²éindexÊÇ·ñÔ½½ç
+	// æ£€æŸ¥indexæ˜¯å¦è¶Šç•Œ
 	if (index >= size_) {
 		return false;
 	}
 
-	// Èç¹ûÉ¾³ıÍ·½Úµã
+	// å¦‚æœåˆ é™¤å¤´ç»“ç‚¹
 	if (index == 0) {
 		Node* temp = head_->next_;
 		delete head_;
 		head_ = temp;
 	}
 	else {
-		// ÕÒµ½index-1Î»ÖÃµÄ½áµã£¨Ç°Çı½áµã£©
+		// æ‰¾åˆ°index-1ä½ç½®çš„ç»“ç‚¹ï¼ˆå‰é©±ç»“ç‚¹ï¼‰
 		Node* prev = head_;
 		for (size_t i = 0; i < index - 1; i++) {
 			prev = prev->next_;
 		}
-		// É¾³ıindexÎ»ÖÃµÄ½áµã
+		// åˆ é™¤indexä½ç½®çš„ç»“ç‚¹
 		Node* temp = prev->next_;
 		prev->next_ = temp->next_;
 		delete temp;
 	}
 
-	// É¾³ı³É¹¦
+	// åˆ é™¤æˆåŠŸ
 	size_--;
 	return true;
 }
 
-// ´òÓ¡Á´±íËùÓĞÔªËØ£¨µ÷ÊÔÓÃ£©¡£
+// æ‰“å°é“¾è¡¨æ‰€æœ‰å…ƒç´ ï¼ˆè°ƒè¯•ç”¨ï¼‰ã€‚
 template<typename T>
 void SingleLinkedList<T>::print() const {
 	std::cout << '[';
