@@ -2,16 +2,19 @@
 <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup>
     <Filter Include="src">
-      <UniqueIdentifier>{12954a56-91f2-4bcc-9de4-e93ea28fcee3}</UniqueIdentifier>
+      <UniqueIdentifier>{34dab936-1e57-439b-8552-c9069c07c7e6}</UniqueIdentifier>
     </Filter>
     <Filter Include="LinearList">
-      <UniqueIdentifier>{4fd592f3-5570-4fad-a24c-f5b4b463550d}</UniqueIdentifier>
+      <UniqueIdentifier>{2d5bfc20-a285-43c5-9298-2d0bf16c4502}</UniqueIdentifier>
     </Filter>
     <Filter Include="Stack">
-      <UniqueIdentifier>{47f675eb-e0f0-4c8a-8d28-a2d2f4144b3f}</UniqueIdentifier>
+      <UniqueIdentifier>{8baa0d83-46fd-45fe-ba3f-566f6d9b0fcd}</UniqueIdentifier>
     </Filter>
     <Filter Include="Queue">
-      <UniqueIdentifier>{bae577c3-b677-488a-b443-ba2a43201990}</UniqueIdentifier>
+      <UniqueIdentifier>{21961cb8-46f6-4dcc-9af4-002bb99a32af}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="String">
+      <UniqueIdentifier>{9b080c0a-b6c6-4a85-880c-855be7f8ac72}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -41,6 +44,9 @@
     <ClInclude Include="include\Stack\SequentialStack.hpp">
       <Filter>Stack</Filter>
     </ClInclude>
+    <ClInclude Include="include\String\SequentialString.hpp">
+      <Filter>String</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <None Include="include\LinearList\DoubleLinkedList.inl">
@@ -63,6 +69,9 @@
     </None>
     <None Include="include\Stack\SequentialStack.inl">
       <Filter>Stack</Filter>
+    </None>
+    <None Include="include\String\SequentialString.inl">
+      <Filter>String</Filter>
     </None>
   </ItemGroup>
 </Project>

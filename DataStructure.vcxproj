@@ -136,6 +136,7 @@
     <ClInclude Include="include\LinearList\SingleLinkedList.hpp" />
     <ClInclude Include="include\Queue\CircularQueue.hpp" />
     <ClInclude Include="include\Queue\LinkedQueue.hpp" />
+    <ClInclude Include="include\String\SequentialString.hpp" />
     <ClInclude Include="include\Stack\LinkedStack.hpp" />
     <ClInclude Include="include\Stack\SequentialStack.hpp" />
   </ItemGroup>
@@ -145,6 +146,7 @@
     <None Include="include\LinearList\SingleLinkedList.inl" />
     <None Include="include\Queue\CircularQueue.inl" />
     <None Include="include\Queue\LinkedQueue.inl" />
+    <None Include="include\String\SequentialString.inl" />
     <None Include="include\Stack\LinkedStack.inl" />
     <None Include="include\Stack\SequentialStack.inl" />
   </ItemGroup>
