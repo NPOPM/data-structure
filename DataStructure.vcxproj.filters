@@ -40,6 +40,9 @@
     <Filter Include="头文件\Queue\CircularQueue">
       <UniqueIdentifier>{6a8c409f-fe74-4d3b-9c16-202f5beafa83}</UniqueIdentifier>
     </Filter>
+    <Filter Include="头文件\Queue\LinkedQueue">
+      <UniqueIdentifier>{33de5a1f-ffc7-45db-9fad-3849d1f03352}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="main.cpp">
@@ -68,6 +71,9 @@
     <ClInclude Include="CircularQueue.hpp">
       <Filter>头文件\Queue\CircularQueue</Filter>
     </ClInclude>
+    <ClInclude Include="LinkedQueue.hpp">
+      <Filter>头文件\Queue\LinkedQueue</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <None Include="DoubleLinkedList.inl">
@@ -84,6 +90,9 @@
     </None>
     <None Include="CircularQueue.inl">
       <Filter>头文件\Queue\CircularQueue</Filter>
+    </None>
+    <None Include="LinkedQueue.inl">
+      <Filter>头文件\Queue\LinkedQueue</Filter>
     </None>
   </ItemGroup>
 </Project>

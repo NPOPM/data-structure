@@ -130,6 +130,7 @@
   <ItemGroup>
     <ClInclude Include="CircularQueue.hpp" />
     <ClInclude Include="DoubleLinkedList.hpp" />
+    <ClInclude Include="LinkedQueue.hpp" />
     <ClInclude Include="LinkedStack.hpp" />
     <ClInclude Include="SequentialStack.hpp" />
     <ClInclude Include="SingleLinkedList.hpp" />
@@ -138,6 +139,7 @@
   <ItemGroup>
     <None Include="CircularQueue.inl" />
     <None Include="DoubleLinkedList.inl" />
+    <None Include="LinkedQueue.inl" />
     <None Include="LinkedStack.inl" />
     <None Include="SequentialList.inl" />
     <None Include="SequentialStack.inl" />
