@@ -146,9 +146,9 @@
     <None Include="include\LinearList\SingleLinkedList.inl" />
     <None Include="include\Queue\CircularQueue.inl" />
     <None Include="include\Queue\LinkedQueue.inl" />
-    <None Include="include\String\SequentialString.inl" />
     <None Include="include\Stack\LinkedStack.inl" />
     <None Include="include\Stack\SequentialStack.inl" />
+    <None Include="include\String\SequentialString.inl" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
