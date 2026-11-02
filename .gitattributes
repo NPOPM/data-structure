@@ -1,7 +1,7 @@
 ###############################################################################
 # Set default behavior to automatically normalize line endings.
 ###############################################################################
-* text=auto
+* text=auto eol=lf
 
 ###############################################################################
 # Set default behavior for command prompt diff.
@@ -61,3 +61,18 @@
 #*.PDF   diff=astextplain
 #*.rtf   diff=astextplain
 #*.RTF   diff=astextplain
+
+###############################################################################
+# 换行策略（与 .editorconfig 保持一致）
+# 源码统一 LF：否则 VS 存的是 LF，git 却按系统默认把工作区转成 CRLF，
+# 每次 add 都提示 "LF will be replaced by CRLF"。
+###############################################################################
+*.hpp     text eol=lf
+*.inl     text eol=lf
+*.cpp     text eol=lf
+*.h       text eol=lf
+*.md      text eol=lf
+# VS 工程文件保持微软自己的 CRLF
+*.sln     text eol=crlf
+*.vcxproj text eol=crlf
+*.filters text eol=crlf

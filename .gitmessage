@@ -1,0 +1,9 @@
+# <type>(<scope>): <subject>
+#
+# type: feat | fix | refactor | style | docs | test | build | chore
+# scope: LinearList | Stack | Queue | project | docs（可省略）
+# subject: 中文，动词开头，不超过 50 字，结尾不写句号
+#
+# 空行后写正文：说明"为什么"这样改，每行不超过 72 字。
+#
+# 脚注（可选）：BREAKING CHANGE: 说明 / Closes #12

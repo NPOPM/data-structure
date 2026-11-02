@@ -1,0 +1,38 @@
+# 编辑器统一配置：VS2022 / VS Code / CLion / Rider 都会读这个文件。
+# 关键作用是 charset = utf-8-bom：VS2022 新建或"另存为"时按这里存成 UTF-8 带 BOM，
+# 不会再因为系统区域设置退回 GBK。
+
+root = true
+
+[*]
+end_of_line = lf
+indent_style = tab
+indent_size = 4
+tab_width = 4
+trim_trailing_whitespace = true
+insert_final_newline = true
+
+[*.{hpp,inl,cpp,h}]
+charset = utf-8-bom
+
+[*.{md,yml,yaml}]
+charset = utf-8
+indent_style = space
+indent_size = 2
+
+[.gitignore]
+charset = utf-8
+indent_style = space
+indent_size = 2
+
+[.gitattributes]
+charset = utf-8
+end_of_line = crlf
+indent_style = space
+indent_size = 2
+
+[*.{vcxproj,filters,sln}]
+charset = utf-8-bom
+end_of_line = crlf
+indent_style = space
+indent_size = 2
