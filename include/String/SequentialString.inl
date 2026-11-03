@@ -174,20 +174,25 @@ int32_t SequentialString::find(const SequentialString& target) const {
 		return -1;
 	}
 
-	// 构造 next
+	// 构造 nextval
 	const int m = static_cast<int>(target.size_);  // 子串长度
 	const int n = static_cast<int>(size_);  // 主串长度
-	int* next = new int[m];
-	next[0] = -1;
+	int* nextval = new int[m];
+	nextval[0] = -1;
 	int p = 0, q = -1;
 	while (p < m - 1) {
 		if (q == -1 || target.data_[p] == target.data_[q]) {
 			p++;
 			q++;
-			next[p] = q;
+			if (q == -1 || target.data_[p] != target.data_[q]) {
+				nextval[p] = q;
+			}
+			else {
+				nextval[p] = nextval[q];
+			}
 		}
 		else {
-			q = next[q];
+			q = nextval[q];
 		}
 	}
 
@@ -199,13 +204,13 @@ int32_t SequentialString::find(const SequentialString& target) const {
 			j++;
 		}
 		else {
-			j = next[j];
+			j = nextval[j];
 		}
 	}
 
-	// 计算结果并释放 next
+	// 计算结果并释放 nextval
 	const int32_t result = j == m ? static_cast<int32_t>(i - m) : -1;
-	delete[] next;
+	delete[] nextval;
 	return result;
 }
 
@@ -300,18 +305,23 @@ bool SequentialString::replace(const SequentialString& target, const SequentialS
 	const int m = static_cast<int>(target.size_);  // 子串长度
 	const size_t n = size_;  // 主串长度
 
-	// 构造 next
-	int* next = new int[m];
-	next[0] = -1;
+	// 构造 nextval
+	int* nextval = new int[m];
+	nextval[0] = -1;
 	int p = 0, q = -1;
 	while (p < m - 1) {
 		if (q == -1 || target.data_[p] == target.data_[q]) {
 			p++;
 			q++;
-			next[p] = q;
+			if (q == -1 || target.data_[p] != target.data_[q]) {
+				nextval[p] = q;
+			}
+			else {
+				nextval[p] = nextval[q];
+			}
 		}
 		else {
-			q = next[q];
+			q = nextval[q];
 		}
 	}
 
@@ -321,6 +331,15 @@ bool SequentialString::replace(const SequentialString& target, const SequentialS
 	int j = 0;
 	bool replaced = false, ok_flag = true;
 	while (i < n) {
+		if (j == -1) {
+			if (out == capacity_) {
+				ok_flag = false;
+				break;
+			}
+			buffer[out++] = data_[i++];
+			j = 0;
+			continue;
+		}
 		if (data_[i] == target.data_[j]) {
 			if (out == capacity_) {
 				ok_flag = false;
@@ -349,11 +368,11 @@ bool SequentialString::replace(const SequentialString& target, const SequentialS
 			buffer[out++] = data_[i++];
 		}
 		else {
-			j = next[j];
+			j = nextval[j];
 		}
 	}
 
-	delete[] next;
+	delete[] nextval;
 	if (!ok_flag) {
 		delete[] buffer;
 		return false;
