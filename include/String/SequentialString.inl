@@ -164,54 +164,18 @@ bool SequentialString::operator!=(const SequentialString& other) const {
 	return !this->equals(other);
 }
 
-// 用 KMP 算法查找子串第一次出现的位置，O(n + m)。
-int32_t SequentialString::find(const SequentialString& target) const {
-	// 检测 target 串的长度
-	if (target.size_ == 0) {
-		return 0;
+//查找子串第一次出现的位置。
+int32_t SequentialString::find(const SequentialString& target, Strategy strategy) const {
+	if (strategy == Strategy::Naive) {
+		return this->find_naive(target);
 	}
-	if (target.size_ > size_) {
-		return -1;
-	}
-
-	// 构造 nextval
-	const int m = static_cast<int>(target.size_);  // 子串长度
-	const int n = static_cast<int>(size_);  // 主串长度
-	int* nextval = new int[m];
-	nextval[0] = -1;
-	int p = 0, q = -1;
-	while (p < m - 1) {
-		if (q == -1 || target.data_[p] == target.data_[q]) {
-			p++;
-			q++;
-			if (q == -1 || target.data_[p] != target.data_[q]) {
-				nextval[p] = q;
-			}
-			else {
-				nextval[p] = nextval[q];
-			}
-		}
-		else {
-			q = nextval[q];
-		}
+	if (strategy == Strategy::Kmp) {
+		return this->find_kmp(target);
 	}
 
-	// 匹配
-	int i = 0, j = 0;
-	while (i < n && j < m) {
-		if (j == -1 || data_[i] == target.data_[j]) {
-			i++;
-			j++;
-		}
-		else {
-			j = nextval[j];
-		}
-	}
-
-	// 计算结果并释放 nextval
-	const int32_t result = j == m ? static_cast<int32_t>(i - m) : -1;
-	delete[] nextval;
-	return result;
+	// Automatic
+	// 模式串很短时朴素更快，因为可以省掉 nextval 的分配
+	return target.size_ <= 4 ? this->find_naive(target) : this->find_kmp(target);
 }
 
 // 查找字符第一次出现的位置，O(n)。
@@ -306,24 +270,7 @@ bool SequentialString::replace(const SequentialString& target, const SequentialS
 	const size_t n = size_;  // 主串长度
 
 	// 构造 nextval
-	int* nextval = new int[m];
-	nextval[0] = -1;
-	int p = 0, q = -1;
-	while (p < m - 1) {
-		if (q == -1 || target.data_[p] == target.data_[q]) {
-			p++;
-			q++;
-			if (q == -1 || target.data_[p] != target.data_[q]) {
-				nextval[p] = q;
-			}
-			else {
-				nextval[p] = nextval[q];
-			}
-		}
-		else {
-			q = nextval[q];
-		}
-	}
+	int* nextval = build_nextval(target);
 
 	// 构造缓冲区并进行匹配
 	char* buffer = new char[capacity_ > 0 ? capacity_ : 1];
@@ -394,4 +341,83 @@ void SequentialString::print() const {
 		std::cout << data_[i];
 	}
 	std::cout << "\"\n";
+}
+
+// 朴素查找（暴力匹配），O(n * m)，不分配额外内存。
+int32_t SequentialString::find_naive(const SequentialString& target) const {
+	if (target.size_ == 0) {
+		return 0;
+	}
+	if (target.size_ > size_) {
+		return -1;
+	}
+
+	const size_t n = size_, m = target.size_;
+	for (size_t i = 0; i + m <= n; i++) {
+		size_t j = 0;
+		while (j < m && data_[i + j] == target.data_[j]) {
+			j++;
+		}
+		if (j == m) {
+			return static_cast<int32_t>(i);
+		}
+	}
+	return -1;
+}
+
+// KMP 查找，O(n + m)，额外占用 m 个 int 的 nextval 表。
+int32_t SequentialString::find_kmp(const SequentialString& target) const {
+	// 检测 target 串的长度
+	if (target.size_ == 0) {
+		return 0;
+	}
+	if (target.size_ > size_) {
+		return -1;
+	}
+
+	// 构造 nextval
+	const int m = static_cast<int>(target.size_);  // 子串长度
+	const int n = static_cast<int>(size_);  // 主串长度
+	int* nextval = build_nextval(target);
+
+	// 匹配
+	int i = 0, j = 0;
+	while (i < n && j < m) {
+		if (j == -1 || data_[i] == target.data_[j]) {
+			i++;
+			j++;
+		}
+		else {
+			j = nextval[j];
+		}
+	}
+
+	// 计算结果并释放 nextval
+	const int32_t result = j == m ? static_cast<int32_t>(i - m) : -1;
+	delete[] nextval;
+	return result;
+}
+
+// 构造 KMP 的 nextval 表，O(m)。
+int* SequentialString::build_nextval(const SequentialString& target) {
+	const int m = static_cast<int>(target.size_);
+	int* nextval = new int[m];
+	nextval[0] = -1;
+	int p = 0, q = -1;
+	while (p < m - 1) {
+		if (q == -1 || target.data_[p] == target.data_[q]) {
+			p++;
+			q++;
+			if (q == -1 || target.data_[p] != target.data_[q]) {
+				nextval[p] = q;
+			}
+			else {
+				nextval[p] = nextval[q];
+			}
+		}
+		else {
+			q = nextval[q];
+		}
+	}
+	return nextval;
 }
