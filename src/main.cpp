@@ -1,5 +1,6 @@
 ﻿#include <iostream>
 
+#include "Array/SparseMatrix.hpp"
 #include "LinearList/DoubleLinkedList.hpp"
 #include "LinearList/SingleLinkedList.hpp"
 #include "Queue/CircularQueue.hpp"
@@ -205,6 +206,97 @@ int main() {
 	catch (const std::out_of_range& e) {
 		std::cout << "catch: " << e.what() << '\n';
 	}
+
+	// ==================== 稀疏矩阵 ====================
+	std::cout << "\n========== 稀疏矩阵 ==========\n";
+
+	// 从稠密二维数组构造（行优先），自动抽出非零元素，容量等于非零元个数
+	int grid[12] = {
+		5, 0, 0, 2,
+		0, 0, 3, 0,
+		4, 0, 0, 0
+	};
+	SparseMatrix<int> sm(grid, 3, 4);
+	std::cout << sm.rows() << ' ' << sm.cols() << ' '
+	          << sm.count() << ' ' << sm.capacity() << '\n'; // 3 4 4 4
+
+	sm.print();      // [(0,0,5), (0,3,2), (1,2,3), (2,0,4)]
+	sm.print_grid(); // [ 5 0 0 2 ]
+	                 // [ 0 0 3 0 ]
+	                 // [ 4 0 0 0 ]
+
+	// 取值：没有三元组的位置就是 0
+	std::cout << sm.get(0, 0) << ' ' << sm.get(0, 1) << ' '
+	          << sm.get(2, 0) << '\n'; // 5 0 4
+
+	// 赋值：改值、插入、写 0 删除（容量 6，留出富余）
+	SparseMatrix<int> work(3, 4, 6);
+	work.append(0, 0, 5);
+	work.append(1, 2, 3);
+	work.print();                          // [(0,0,5), (1,2,3)]
+	std::cout << work.set(1, 2, 30) << ' '  // 1（改值）
+	          << work.set(2, 1, 7) << ' '   // 1（插入）
+	          << work.set(0, 0, 0) << '\n'; // 1（写 0 即删除）
+	work.print();                          // [(1,2,30), (2,1,7)]
+
+	// 转置：四种调用（自动 + 三种强制策略）结果一致
+	SparseMatrix<int> t_auto = sm.transpose();
+	SparseMatrix<int> t_naive = sm.transpose(SparseMatrix<int>::Strategy::Naive);
+	SparseMatrix<int> t_fast = sm.transpose(SparseMatrix<int>::Strategy::Fast);
+	SparseMatrix<int> t_sort = sm.transpose(SparseMatrix<int>::Strategy::Sort);
+	t_auto.print();                            // [(0,0,5), (0,2,4), (2,1,3), (3,0,2)]
+	t_fast.print();                            // [(0,0,5), (0,2,4), (2,1,3), (3,0,2)]
+	std::cout << t_auto.rows() << ' ' << t_auto.cols() << '\n'; // 4 3
+	std::cout << t_auto.get(0, 2) << ' '       // 4
+	          << t_naive.get(3, 0) << ' '      // 2
+	          << t_sort.get(2, 1) << '\n';     // 3
+
+	// 转置两次回到原矩阵
+	sm.transpose().transpose().print(); // [(0,0,5), (0,3,2), (1,2,3), (2,0,4)]
+
+	// 加法：位置相同时值相加，和为 0 就不存
+	int grid2[12] = {
+		-5, 0, 0, 0,
+		 0, 7, 0, 0,
+		 0, 0, 0, 0
+	};
+	SparseMatrix<int> sm2(grid2, 3, 4);
+	SparseMatrix<int> sum = sm.add(sm2);
+	sum.print();                                  // [(0,3,2), (1,1,7), (1,2,3), (2,0,4)]
+	std::cout << sum.get(0, 0) << ' ' << sum.count() << '\n'; // 0 4
+
+	// 乘法：3x4 乘 4x2 得 3x2
+	int grid3[8] = {
+		1, 0,
+		0, 1,
+		1, 1,
+		2, 0
+	};
+	SparseMatrix<int> sm3(grid3, 4, 2);
+	SparseMatrix<int> prod = sm.multiply(sm3);
+	prod.print();      // [(0,0,9), (1,0,3), (1,1,3), (2,0,4)]
+	prod.print_grid(); // [ 9 0 ]
+	                   // [ 3 3 ]
+	                   // [ 4 0 ]
+
+	// 越界、维度不匹配、空矩阵
+	try {
+		sm.get(3, 0);
+	}
+	catch (const std::out_of_range& e) {
+		std::cout << "catch: " << e.what() << '\n';
+	}
+	try {
+		sm.add(SparseMatrix<int>(2, 2, 2));
+	}
+	catch (const std::invalid_argument& e) {
+		std::cout << "catch: " << e.what() << '\n';
+	}
+
+	SparseMatrix<int> blank(2, 2, 2);
+	blank.print();      // []
+	blank.print_grid(); // [ 0 0 ]
+	                    // [ 0 0 ]
 
 	return 0;
 }

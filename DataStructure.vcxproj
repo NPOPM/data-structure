@@ -131,6 +131,7 @@
     <ClCompile Include="src\main.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="include\Array\SparseMatrix.hpp" />
     <ClInclude Include="include\LinearList\DoubleLinkedList.hpp" />
     <ClInclude Include="include\LinearList\SequentialList.hpp" />
     <ClInclude Include="include\LinearList\SingleLinkedList.hpp" />
@@ -141,6 +142,7 @@
     <ClInclude Include="include\Stack\SequentialStack.hpp" />
   </ItemGroup>
   <ItemGroup>
+    <None Include="include\Array\SparseMatrix.inl" />
     <None Include="include\LinearList\DoubleLinkedList.inl" />
     <None Include="include\LinearList\SequentialList.inl" />
     <None Include="include\LinearList\SingleLinkedList.inl" />
