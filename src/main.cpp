@@ -1,6 +1,7 @@
 ﻿#include <iostream>
 
 #include "Array/SparseMatrix.hpp"
+#include "GeneralizedList/GeneralizedList.hpp"
 #include "LinearList/DoubleLinkedList.hpp"
 #include "LinearList/SingleLinkedList.hpp"
 #include "Queue/CircularQueue.hpp"
@@ -297,6 +298,73 @@ int main() {
 	blank.print();      // []
 	blank.print_grid(); // [ 0 0 ]
 	                    // [ 0 0 ]
+
+	// ==================== 广义表 ====================
+	std::cout << "\n========== 广义表 ==========\n";
+
+	// 头尾链表存储；原子写法由 T 决定：char 用单引号，string 用双引号，数字裸写
+	GeneralizedList<char> gl("('a',('b','c'),'d')");
+	gl.print(); // (a,(b,c),d)
+	std::cout << gl.length() << ' ' << gl.depth() << ' '
+	          << gl.atom_count() << '\n'; // 3 2 4
+
+	// 空表、多层嵌套
+	GeneralizedList<char> gl_empty("()");
+	gl_empty.print(); // ()
+	std::cout << gl_empty.empty() << ' ' << gl_empty.depth() << ' '
+	          << gl_empty.length() << '\n'; // 1 1 0
+
+	GeneralizedList<char> gl_deep("((()))");
+	gl_deep.print();                                  // ((()))
+	std::cout << gl_deep.depth() << ' '
+	          << gl_deep.atom_count() << '\n';        // 3 0
+
+	// 数字原子裸写
+	GeneralizedList<int> gl_int("(1,(2,3),45)");
+	gl_int.print();                                   // (1,(2,3),45)
+	std::cout << gl_int.length() << ' ' << gl_int.depth() << ' '
+	          << gl_int.atom_count() << '\n';         // 3 2 4
+
+	// 字符串原子用双引号，可以含空格
+	GeneralizedList<std::string> gl_str("(\"a b\",(\"c\"))");
+	gl_str.print();                                          // (a b,(c))
+	std::cout << gl_str.length() << ' ' << gl_str.atom_count() << '\n'; // 2 2
+
+	// 解析时空白字符会被跳过
+	GeneralizedList<char> gl_ws(" ( 'x' , 'y' ) ");
+	gl_ws.print(); // (x,y)
+
+	// 拷贝构造 / 拷贝赋值 / 自赋值（都是深拷贝）
+	GeneralizedList<char> gl_copy(gl);
+	gl_copy.print(); // (a,(b,c),d)
+
+	GeneralizedList<char> gl_assigned("('z')");
+	gl_assigned = gl;
+	gl_assigned = gl_assigned;
+	gl_assigned.print(); // (a,(b,c),d)
+
+	// 原子写法与类型不符、或语法错误，都会抛 invalid_argument
+	try {
+		GeneralizedList<char> bad("(a)"); // char 必须写成 'a'
+		(void)bad;
+	}
+	catch (const std::invalid_argument& e) {
+		std::cout << "catch: " << e.what() << '\n';
+	}
+	try {
+		GeneralizedList<int> bad("('1')"); // 数字必须裸写
+		(void)bad;
+	}
+	catch (const std::invalid_argument& e) {
+		std::cout << "catch: " << e.what() << '\n';
+	}
+	try {
+		GeneralizedList<char> bad("('a',('b')"); // 括号不匹配
+		(void)bad;
+	}
+	catch (const std::invalid_argument& e) {
+		std::cout << "catch: " << e.what() << '\n';
+	}
 
 	return 0;
 }

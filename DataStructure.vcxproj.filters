@@ -7,6 +7,9 @@
     <Filter Include="Array">
       <UniqueIdentifier>{ef81bfcb-75a5-4ebf-8def-4a95b1668b18}</UniqueIdentifier>
     </Filter>
+    <Filter Include="GeneralizedList">
+      <UniqueIdentifier>{dd1525f0-c013-4493-b0a0-b1c85d6d1da7}</UniqueIdentifier>
+    </Filter>
     <Filter Include="LinearList">
       <UniqueIdentifier>{2d5bfc20-a285-43c5-9298-2d0bf16c4502}</UniqueIdentifier>
     </Filter>
@@ -28,6 +31,9 @@
   <ItemGroup>
     <ClInclude Include="include\Array\SparseMatrix.hpp">
       <Filter>Array</Filter>
+    </ClInclude>
+    <ClInclude Include="include\GeneralizedList\GeneralizedList.hpp">
+      <Filter>GeneralizedList</Filter>
     </ClInclude>
     <ClInclude Include="include\LinearList\DoubleLinkedList.hpp">
       <Filter>LinearList</Filter>
@@ -81,6 +87,9 @@
     </None>
     <None Include="include\String\SequentialString.inl">
       <Filter>String</Filter>
+    </None>
+    <None Include="include\GeneralizedList\GeneralizedList.inl">
+      <Filter>GeneralizedList</Filter>
     </None>
   </ItemGroup>
 </Project>
