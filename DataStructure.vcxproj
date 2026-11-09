@@ -133,6 +133,8 @@
   <ItemGroup>
     <ClInclude Include="include\Array\SparseMatrix.hpp" />
     <ClInclude Include="include\GeneralizedList\GeneralizedList.hpp" />
+    <ClInclude Include="include\Text\AtomText.hpp" />
+    <ClInclude Include="include\Tree\BinaryTree.hpp" />
     <ClInclude Include="include\LinearList\DoubleLinkedList.hpp" />
     <ClInclude Include="include\LinearList\SequentialList.hpp" />
     <ClInclude Include="include\LinearList\SingleLinkedList.hpp" />
@@ -153,6 +155,7 @@
     <None Include="include\Stack\LinkedStack.inl" />
     <None Include="include\Stack\SequentialStack.inl" />
     <None Include="include\String\SequentialString.inl" />
+    <None Include="include\Tree\BinaryTree.inl" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

@@ -78,88 +78,13 @@ void GeneralizedList<T>::print_node(const Node* node) {
 			std::cout << ',';
 		}
 		if (ptr->is_atom_) {
-			std::cout << ptr->atom_;
+			atom_text::print(ptr->atom_);
 		}
 		else {
 			print_node(ptr->head_);
 		}
 	}
 	std::cout << ')';
-}
-
-// 跳过空白字符（空格、制表、回车、换行）。
-template<typename T>
-void GeneralizedList<T>::skip_blank(const char*& cursor) {
-	while (*cursor == ' ' || *cursor == '\t' || *cursor == '\n' || *cursor == '\r') {
-		cursor++;
-	}
-}
-
-// 扫描一个引号字面量并把转义解码出来。
-template<typename T>
-std::string GeneralizedList<T>::scan_quoted(const char*& cursor, char quote) {
-	// 光标开始时指向左引号，跳过左引号
-	cursor++;
-
-	std::string content;
-	while (true) {
-		const char c = *cursor;  // 光标指向的字符，我们要对它进行解析
-		if (c == '\0') {  // 走到串尾还没遇到右引号
-			throw std::invalid_argument("GeneralizedList:unterminated quoted atom");
-		}
-		if (c == quote) {  // 右引号
-			cursor++;
-			return content;
-		}
-		if (c == '\\') {  // 转义
-			cursor++;  // 让光标指向反斜杠后面的字符
-			switch (*cursor) {
-			case '\\':
-				content += '\\';
-				break;
-			case '\'':
-				content += '\'';
-				break;
-			case '"':
-				content += '"';
-				break;
-			case 'n':
-				content += '\n';
-				break;
-			case 't':
-				content += '\t';
-				break;
-			default:
-				throw std::invalid_argument("GeneralizedList: bad escape sequence");
-			}
-			cursor++;
-			continue;
-		}
-
-		// 普通字符
-		content += c;
-		cursor++;
-	}
-}
-
-// 把一段已经去掉引号的文本转成原子值。
-template<typename T>
-template<typename U>
-bool GeneralizedList<T>::to_atom(const std::string& text, U& out, std::false_type) {
-	std::istringstream iss(text);
-	iss >> std::noskipws >> out;  // noskipws：原子可能是空格、制表符
-	if (iss.fail()) {
-		return false;
-	}
-	iss >> std::ws;
-	return iss.eof();
-}
-
-template<typename T>
-template<typename U>
-bool GeneralizedList<T>::to_atom(const std::string& text, U& out, std::true_type) {
-	out = text;
-	return true;
 }
 
 // 从游标位置解析一个列表（含最外层的括号），递归下降。
@@ -170,7 +95,7 @@ typename GeneralizedList<T>::Node* GeneralizedList<T>::parse_list(const char*& c
 		throw std::invalid_argument("GeneralizedList: expect '('");
 	}
 	cursor++;
-	skip_blank(cursor);
+	atom_text::skip_blank(cursor);
 
 	Node* first = nullptr;
 	Node* last = nullptr;
@@ -184,49 +109,23 @@ typename GeneralizedList<T>::Node* GeneralizedList<T>::parse_list(const char*& c
 
 		// 循环解析每个元素
 		while (true) {
-			skip_blank(cursor);
+			atom_text::skip_blank(cursor);
 			Node* element = nullptr;
 
 			// 递归解析子表
 			if (*cursor == '(') {
 				element = new Node(parse_list(cursor));
 			}
-			// 带引号的原子
-			else if (*cursor == '\'' || *cursor == '"') {
-				const char quote = *cursor;
-				if (quote == '\'' && !std::is_same<T, char>::value) {
-					throw std::invalid_argument("GeneralizedList: single-quoted atom requires T = char");
-				}
-				if (quote == '"' && !std::is_same<T, std::string>::value) {
-					throw std::invalid_argument("GeneralizedList: double-quoted atom requires T = std::string");
-				}
-				const std::string content = scan_quoted(cursor, quote);
-				if (quote == '\'' && content.size() != 1) {
-					throw std::invalid_argument("GeneralizedList: char atom must hold exactly one character");
-				}
-				T value;
-				if (!to_atom(content, value, std::is_same<T, std::string>())) {
-					throw std::invalid_argument("GeneralizedList: atom cannot be converted to T");
-				}
-				element = new Node(value);
-			}
 			// 空元素
 			else if (*cursor == '\0' || *cursor == ',' || *cursor == ')') {
 				throw std::invalid_argument("GeneralizedList: empty element");
 			}
-			// 裸写的数字
+			// 带引号的原子 / 裸写的数字
 			else {
-				if (std::is_same<T, char>::value || std::is_same<T, std::string>::value || !std::is_arithmetic<T>::value) {
-					throw std::invalid_argument("GeneralizedList: bare atom is only for numeric T");
-				}
-				const char* begin = cursor;
-				while (*cursor != '\0' && *cursor != '(' && *cursor != ')' && *cursor != ',' && *cursor != '\'' && *cursor != '"') {
-					cursor++;
-				}
-				const std::string token(begin, static_cast<size_t>(cursor - begin));
 				T value;
-				if (!to_atom(token, value, std::false_type())) {
-					throw std::invalid_argument("GeneralizedList: atom cannot be converted to T");
+				const atom_text::Error err = atom_text::parse(cursor, value);
+				if (err != atom_text::Error::None) {
+					throw std::invalid_argument(std::string("GeneralizedList: ") + atom_text::describe(err));
 				}
 				element = new Node(value);
 			}
@@ -241,7 +140,7 @@ typename GeneralizedList<T>::Node* GeneralizedList<T>::parse_list(const char*& c
 			last = element;
 
 			// 检测后面是否是','或')'
-			skip_blank(cursor);
+			atom_text::skip_blank(cursor);
 			if (*cursor == ',') {
 				cursor++;
 				continue;
@@ -279,11 +178,11 @@ GeneralizedList<T>::GeneralizedList(const char* text)
 	}
 
 	const char* cursor = text;
-	skip_blank(cursor);
+	atom_text::skip_blank(cursor);
 	root_ = parse_list(cursor);
 
 	// 如果解析之后后面还有东西，这也是错的
-	skip_blank(cursor);
+	atom_text::skip_blank(cursor);
 	if (*cursor != '\0') {
 		destroy(root_);
 		root_ = nullptr;

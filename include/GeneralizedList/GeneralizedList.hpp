@@ -11,6 +11,8 @@
 #include <string>
 #include <type_traits>
 
+#include "Text/AtomText.hpp"
+
 /**
  * @brief 广义表（头尾链表表示法）。
  *
@@ -19,16 +21,13 @@
  *
  *     list    := '(' [ element { ',' element } ] ')'
  *     element := list | atom
- *     atom    := '\'' 一个字符 '\''     单引号：char 原子，如 'a'、'1'、','、'\''
- *              | '"' 若干字符 '"'       双引号：string 原子，如 "abc"、"a b"、"a,b"
- *              | 裸 token               裸写：数字原子，如 1、-2.5、45
  *
- * 引号内支持五种转义：\\ \' \" \n \t；其他反斜杠组合、以及缺少右引号都算语法错误。
- *
- * 哪几种写法合法由 T 决定（严格模式，写错抛 std::invalid_argument）：
- *  - T = char        只能用单引号，且引号内恰好一个字符（'' 和 'ab' 都报错）；
- *  - T = std::string 只能用双引号，内容不限（可以含空格、逗号、括号、另一种引号）；
- *  - T 是算术类型    只能裸写，带引号报错（char 本身也属于算术类型，但它按第一条走）。
+ * 原子的写法由 T 决定，规则统一放在 Text/AtomText.hpp 里（和二叉树共用）：
+ *  - T = char        单引号，如 'a'、'1'、','、'\''；
+ *  - T = std::string 双引号，如 "abc"、"a b"、"a,b"；
+ *  - 算术类型        裸写，如 1、-2.5、45。
+ * 写法与 T 不符会抛 std::invalid_argument（严格模式）。
+ * print 输出也按这套规则加引号，所以 print 的结果再喂回构造函数能得到同一张表。
  *
  * 存储用教材的头尾链表：每个结点表示"表里的一个元素"，同层元素用 tail_ 串起来，
  * 元素的子表用 head_ 指向子表的第一个结点。所以 ('a',('b','c'),'d') 是这样的：
@@ -125,37 +124,6 @@ private:
 	 */
 	static void print_node(const Node* node);
 
-	/**
-	 * @brief 跳过空白字符（空格、制表、回车、换行）。
-	 * @param cursor 游标引用，函数返回时指向第一个非空白字符。
-	 */
-	static void skip_blank(const char*& cursor);
-
-	/**
-	 * @brief 扫描一个引号字面量并把转义解码出来。
-	 * @param cursor 进入时指向开引号，返回时指向配对的右引号之后。
-	 * @param quote 引号字符：'\'' 表示 char 原子，'"' 表示 string 原子。
-	 * @return std::string 解码后的内容。
-	 * @throws std::invalid_argument 引号没有闭合、或出现 \\ \' \" \n \t 以外的转义时抛出。
-	 */
-	static std::string scan_quoted(const char*& cursor, char quote);
-
-	/**
-	 * @brief 把一段已经去掉引号的文本转成原子值。
-	 * @param text 解码后的原子文本。
-	 * @param out 输出参数，写入转换结果。
-	 * @param tag std::false_type 走 istringstream（数字、char），
-	 *            std::true_type 走直接赋值（std::string，可以含空格）。
-	 * @return true 转换成功；false 文本不是合法的 T（只有走 istringstream 时才可能失败）。
-	 * @note 用 tag 分派而不是 if constexpr：MinGW 的 g++ 6.3 不支持 if constexpr，
-	 *       而这两个是函数模板，只会实例化真正被调用的那一个，所以不会因为
-	 *       "用不到的分支编译不过"而报错。
-	 */
-	template<typename U>
-	static bool to_atom(const std::string& text, U& out, std::false_type tag);
-
-	template<typename U>
-	static bool to_atom(const std::string& text, U& out, std::true_type tag);
 
 	/**
 	 * @brief 从游标位置解析一个列表（含最外层的括号），递归下降。

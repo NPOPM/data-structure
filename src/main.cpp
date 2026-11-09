@@ -6,6 +6,7 @@
 #include "LinearList/SingleLinkedList.hpp"
 #include "Queue/CircularQueue.hpp"
 #include "String/SequentialString.hpp"
+#include "Tree/BinaryTree.hpp"
 
 int main() {
 	std::cout << "========== 单向链表 ==========\n";
@@ -304,7 +305,7 @@ int main() {
 
 	// 头尾链表存储；原子写法由 T 决定：char 用单引号，string 用双引号，数字裸写
 	GeneralizedList<char> gl("('a',('b','c'),'d')");
-	gl.print(); // (a,(b,c),d)
+	gl.print(); // ('a',('b','c'),'d')
 	std::cout << gl.length() << ' ' << gl.depth() << ' '
 	          << gl.atom_count() << '\n'; // 3 2 4
 
@@ -327,21 +328,21 @@ int main() {
 
 	// 字符串原子用双引号，可以含空格
 	GeneralizedList<std::string> gl_str("(\"a b\",(\"c\"))");
-	gl_str.print();                                          // (a b,(c))
+	gl_str.print();                                          // ("a b",("c"))
 	std::cout << gl_str.length() << ' ' << gl_str.atom_count() << '\n'; // 2 2
 
 	// 解析时空白字符会被跳过
 	GeneralizedList<char> gl_ws(" ( 'x' , 'y' ) ");
-	gl_ws.print(); // (x,y)
+	gl_ws.print(); // ('x','y')
 
 	// 拷贝构造 / 拷贝赋值 / 自赋值（都是深拷贝）
 	GeneralizedList<char> gl_copy(gl);
-	gl_copy.print(); // (a,(b,c),d)
+	gl_copy.print(); // ('a',('b','c'),'d')
 
 	GeneralizedList<char> gl_assigned("('z')");
 	gl_assigned = gl;
 	gl_assigned = gl_assigned;
-	gl_assigned.print(); // (a,(b,c),d)
+	gl_assigned.print(); // ('a',('b','c'),'d')
 
 	// 原子写法与类型不符、或语法错误，都会抛 invalid_argument
 	try {
@@ -365,6 +366,57 @@ int main() {
 	catch (const std::invalid_argument& e) {
 		std::cout << "catch: " << e.what() << '\n';
 	}
+
+	// ==================== 二叉树 ====================
+	std::cout << "\n========== 二叉树 ==========\n";
+
+	// 二叉链表；用括号表示法建树，print() 的输出刚好能再喂回去
+	BinaryTree<int> bt;
+	std::cout << bt.build_from_structure("1(2(4,5),3)") << '\n'; // 1
+
+	bt.print(); // 1(2(4,5),3)
+	std::cout << bt.size() << ' ' << bt.height() << ' '
+	          << bt.leaf_count() << ' ' << bt.width() << '\n'; // 5 3 3 2
+
+	// 四种遍历
+	bt.print(BinaryTree<int>::PrintMode::Preorder);  // 1 2 4 5 3
+	bt.print(BinaryTree<int>::PrintMode::Inorder);   // 4 2 5 1 3
+	bt.print(BinaryTree<int>::PrintMode::Postorder); // 4 5 2 3 1
+	bt.print(BinaryTree<int>::PrintMode::Levelorder); // 1 2 3 4 5
+
+	// 只有单边孩子：缺的那边留空
+	BinaryTree<int> bt_left;
+	bt_left.build_from_structure("1(2,)");
+	bt_left.print(); // 1(2,)
+
+	BinaryTree<int> bt_right;
+	bt_right.build_from_structure("1(,3)");
+	bt_right.print(); // 1(,3)
+
+	// 空树与单结点
+	BinaryTree<int> bt_empty;
+	bt_empty.print(); // ()
+	std::cout << bt_empty.empty() << ' ' << bt_empty.size() << ' '
+	          << bt_empty.height() << '\n'; // 1 0 0
+
+	// 往返：把打印结果再建一次树，结果应完全一致
+	BinaryTree<int> bt_round;
+	bt_round.build_from_structure("1(2(4,5),3)");
+	bt_round.print(); // 1(2(4,5),3)
+
+	// 拷贝构造 / 拷贝赋值 / 自赋值（深拷贝）
+	BinaryTree<int> bt_copy(bt);
+	bt_copy.print(); // 1(2(4,5),3)
+
+	BinaryTree<int> bt_assigned;
+	bt_assigned = bt;
+	bt_assigned = bt_assigned;
+	bt_assigned.print(); // 1(2(4,5),3)
+
+	// 非法输入：返回 0，树保持为空
+	BinaryTree<int> bt_bad;
+	std::cout << bt_bad.build_from_structure("1(2,3))") << ' '
+	          << bt_bad.empty() << '\n'; // 0 1
 
 	return 0;
 }
