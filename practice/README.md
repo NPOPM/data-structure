@@ -1,0 +1,55 @@
+# practice —— 算法练习区
+
+这个目录和 `include/` 里的核心库是**两套不同的东西**，先说清边界。
+
+## 定位对比
+
+| | 核心库（`include/` + `src/`） | 练习区（`practice/`） |
+| --- | --- | --- |
+| 目的 | 自己实现数据结构，理解内部机制 | 用最省事的方式写算法，专注算法本身 |
+| 能否用 STL | **不能**（`std::vector`、`std::stack`、`std::sort` 都不行） | **随便用**（`vector`、`priority_queue`、`string`、`sort`、`map`…） |
+| 文件形式 | `.hpp` 声明 + `.inl` 实现，接口和实现分离 | 单个 `.cpp`，实现和 `main` 写在一起 |
+| 构建方式 | VS 工程 `DataStructure.vcxproj`，产物在 `x64/` | 各自独立编译，**不进 VS 工程**，产物在 `bin/practice/` |
+| 验证方式 | `src/main.cpp` 逐章打印 + 行尾期望输出注释 | 在 `main` 里 `assert` 或打印 + 期望输出注释 |
+
+一句话：**核心库练"怎么造轮子"，练习区练"用轮子解决问题"。**
+
+## 为什么放同一个仓库
+
+- 主题相关，都在这一门课的范围里；
+- 练习区的算法以后可以"升级"成核心库的实现——比如把 `std::priority_queue` 换成自己写的堆，那时把文件搬进 `include/` 就行；
+- 反过来，练习区也在检验核心库的接口够不够用。
+
+## 文件约定
+
+- 每个练习一个 `.cpp`，自带 `int main()`；
+- 文件顶部一段注释：算法做什么、复杂度、思路要点；
+- 允许 `std::` 开头的一切，允许 `assert`，允许 `printf`；
+- 编码仍是 UTF-8 BOM + LF + tab（`.editorconfig` 已配好）；
+- 提交信息用 `feat(practice): 添加哈夫曼编码练习` 这种形式。
+
+## 编译方式
+
+每个练习独立编译（多个 `main` 不能塞进同一个工程）：
+
+```powershell
+g++ -std=c++17 -O2 -Wall -Wextra -Wpedantic -I include practice/huffman.cpp -o bin/practice/huffman.exe
+bin\practice\huffman.exe
+```
+
+一次编译全部练习（Windows 批处理）：
+
+```bat
+practice\build.bat
+```
+
+`bin/` 已经写进 `.gitignore`，编译产物不会进仓库。
+
+> `build.bat` 里的提示信息是英文的，因为 cmd.exe 按 OEM 代码页（中文 Windows 是
+> GBK）解码批处理，写成 UTF-8 中文会变乱码、甚至破坏解析。这个文件里只放 ASCII。
+
+## 已经有的练习
+
+| 文件 | 内容 |
+| --- | --- |
+| （待添加） | 哈夫曼树、并查集…… |

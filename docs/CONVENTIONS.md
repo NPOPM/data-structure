@@ -175,3 +175,27 @@ Closes #3
 ```sh
 git config commit.template .gitmessage
 ```
+
+## 6. 两个区：核心库与练习区
+
+本仓库分两部分，规范要求不同，动手前先确认自己在哪个区：
+
+| | 核心库（`include/` + `src/`） | 练习区（`practice/`） |
+| --- | --- | --- |
+| 目的 | 自己实现数据结构，理解内部机制 | 用最省事的方式写算法，专注算法本身 |
+| 能否用 STL | **不能**（容器、`std::sort`、`std::string` 都不用） | **随便用** |
+| 文件形式 | `.hpp` 声明 + `.inl` 实现 | 单个 `.cpp`，实现和 `main` 在一起 |
+| 构建 | VS 工程 `DataStructure.vcxproj`，产物在 `x64/` | 各自独立编译，不进 VS 工程，产物在 `bin/practice/` |
+| 验证 | `src/main.cpp` 逐章打印 + 期望输出注释 | `main` 里 `assert` 或打印 + 期望输出注释 |
+| scope | 模块名，如 `feat(queue): …` | `practice`，如 `feat(practice): …` |
+
+练习区仍然遵守本规范的这些部分：文件编码（UTF-8 BOM + LF + tab）、注释风格、
+术语表、提交信息格式。不遵守的只有"禁用 STL"和"声明/实现分离"两条。
+
+每个练习的 `.cpp` 顶部写一段注释：算法做什么、复杂度、思路要点。
+
+一次编译全部练习：
+
+```bat
+practice\build.bat
+```
