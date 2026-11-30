@@ -156,7 +156,6 @@ private:
 	 */
 	static void print_levelorder(const Node* node);
 
-
 	/**
 	 * @brief 按括号表示法递归解析一个结点：原子 [ '(' [左] ',' [右] ')' ]。
 	 * @param cursor 游标引用，进入时指向结点的第一个字符，返回时指向该结点之后。
