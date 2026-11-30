@@ -52,4 +52,6 @@ practice\build.bat
 
 | 文件 | 内容 |
 | --- | --- |
-| （待添加） | 哈夫曼树、并查集…… |
+| `union_find.cpp` | 并查集：路径压缩 + 按大小合并；随机对拍 DFS 数连通块 |
+| `huffman.cpp` | 哈夫曼树与编码：小根堆贪心建树、两种 WPL 互验、编码解码往返 |
+| `tree_from_traversal.cpp` | 由"先序+中序""后序+中序"序列还原二叉树，输出括号表示法交给 core lib 验证 |
