@@ -132,6 +132,7 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="include\Array\SparseMatrix.hpp" />
+    <ClInclude Include="include\Graph\AdjacencyMatrix.hpp" />
     <ClInclude Include="include\GeneralizedList\GeneralizedList.hpp" />
     <ClInclude Include="include\Text\AtomText.hpp" />
     <ClInclude Include="include\Tree\BinaryTree.hpp" />
@@ -145,6 +146,7 @@
     <ClInclude Include="include\Stack\SequentialStack.hpp" />
   </ItemGroup>
   <ItemGroup>
+    <None Include="AdjacencyMatrix.inl" />
     <None Include="include\Array\SparseMatrix.inl" />
     <None Include="include\GeneralizedList\GeneralizedList.inl" />
     <None Include="include\LinearList\DoubleLinkedList.inl" />

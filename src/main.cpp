@@ -2,6 +2,7 @@
 
 #include "Array/SparseMatrix.hpp"
 #include "GeneralizedList/GeneralizedList.hpp"
+#include "Graph/AdjacencyMatrix.hpp"
 #include "LinearList/DoubleLinkedList.hpp"
 #include "LinearList/SingleLinkedList.hpp"
 #include "Queue/CircularQueue.hpp"
@@ -417,6 +418,71 @@ int main() {
 	BinaryTree<int> bt_bad;
 	std::cout << bt_bad.build_from_structure("1(2,3))") << ' '
 	          << bt_bad.empty() << '\n'; // 0 1
+
+	// ==================== 图 ====================
+	std::cout << "\n========== 图 ==========\n";
+
+	// 邻接矩阵；无向图，顶点 0..4。
+	// 哨兵值取 9999：既要"足够大"（比任何真实边权都大），又要打印出来能看清；
+	// 真实场景一般用 INT_MAX / 2，并注意留出加法余量。
+	const int no_edge = 9999;
+	AdjacencyMatrix<int> graph(5, no_edge);
+
+	// 加边：无向图的 add_edge 会自动把 (u,v) 和 (v,u) 两个格子都写上
+	graph.add_edge(0, 1, 2);
+	graph.add_edge(0, 2, 3);
+	graph.add_edge(1, 2, 1);
+	graph.add_edge(1, 3, 4);
+	graph.add_edge(2, 3, 5);
+	graph.add_edge(3, 4, 6);
+
+	// 矩阵形式：每行一个顶点，没有边的位置打印哨兵值
+	graph.print();
+	// 9999 2 3 9999 9999
+	// 2 9999 1 4 9999
+	// 3 1 9999 5 9999
+	// 9999 4 5 9999 6
+	// 9999 9999 9999 6 9999
+
+	// 顶点数 / 边数 / 顶点 3 的度
+	std::cout << graph.vertex_count() << ' ' << graph.edge_count() << ' '
+	          << graph.degree(3) << '\n'; // 5 6 3
+
+	// 遍历：邻接点按编号从小到大访问，所以输出是确定的
+	graph.dfs(0); // 0 1 2 3 4
+	graph.bfs(0); // 0 1 2 3 4
+
+	// 最小生成树（Prim）：1-2(1) + 0-1(2) + 1-3(4) + 3-4(6) = 13
+	std::cout << graph.prim() << '\n'; // 13
+
+	// 单源最短路（Dijkstra）：dist 由调用者提供，不可达的位置写哨兵值
+	int dist[5];
+	size_t prev[5];
+	graph.dijkstra(0, dist, prev);
+	std::cout << dist[0] << ' ' << dist[1] << ' ' << dist[2] << ' '
+	          << dist[3] << ' ' << dist[4] << '\n'; // 0 2 3 6 12
+
+	// 多源最短路（Floyd）：dist 是 n*n 的数组，按行优先存放
+	int all_dist[25];
+	graph.floyd(all_dist);
+	std::cout << all_dist[0 * 5 + 3] << ' ' << all_dist[0 * 5 + 4] << ' '
+	          << all_dist[1 * 5 + 4] << '\n'; // 6 12 10
+
+	// 有向图 + 拓扑排序：0->1, 0->2, 1->3, 2->3
+	AdjacencyMatrix<int> dag(4, no_edge, true);
+	dag.add_edge(0, 1, 1);
+	dag.add_edge(0, 2, 1);
+	dag.add_edge(1, 3, 1);
+	dag.add_edge(2, 3, 1);
+
+	size_t order[4];
+	const bool dag_ok = dag.topological_sort(order);   // 先算，再打印（避免求值顺序问题）
+	std::cout << dag_ok << ' ' << order[0] << ' ' << order[1] << ' '
+	          << order[2] << ' ' << order[3] << '\n'; // 1 0 1 2 3
+
+	// 有环就没有拓扑序：加一条 3->0 的边
+	dag.add_edge(3, 0, 1);
+	std::cout << dag.topological_sort(order) << '\n'; // 0
 
 	return 0;
 }
