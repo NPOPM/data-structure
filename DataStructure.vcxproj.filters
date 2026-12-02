@@ -44,6 +44,9 @@
     <ClInclude Include="include\Array\SparseMatrix.hpp">
       <Filter>Array</Filter>
     </ClInclude>
+    <ClInclude Include="include\Graph\AdjacencyList.hpp">
+      <Filter>Graph</Filter>
+    </ClInclude>
     <ClInclude Include="include\Graph\AdjacencyMatrix.hpp">
       <Filter>Graph</Filter>
     </ClInclude>
@@ -117,6 +120,15 @@
     </None>
     <None Include="include\GeneralizedList\GeneralizedList.inl">
       <Filter>GeneralizedList</Filter>
+    </None>
+    <None Include="include\Set\UnionFind.inl">
+      <Filter>Set</Filter>
+    </None>
+    <None Include="include\Graph\AdjacencyMatrix.inl">
+      <Filter>Graph</Filter>
+    </None>
+    <None Include="include\Graph\AdjacencyList.inl">
+      <Filter>Graph</Filter>
     </None>
   </ItemGroup>
 </Project>

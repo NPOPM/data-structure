@@ -132,6 +132,7 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="include\Array\SparseMatrix.hpp" />
+    <ClInclude Include="include\Graph\AdjacencyList.hpp" />
     <ClInclude Include="include\Graph\AdjacencyMatrix.hpp" />
     <ClInclude Include="include\Set\UnionFind.hpp" />
     <ClInclude Include="include\GeneralizedList\GeneralizedList.hpp" />
@@ -147,15 +148,16 @@
     <ClInclude Include="include\Stack\SequentialStack.hpp" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="AdjacencyMatrix.inl" />
     <None Include="include\Array\SparseMatrix.inl" />
     <None Include="include\GeneralizedList\GeneralizedList.inl" />
+    <None Include="include\Graph\AdjacencyList.inl" />
     <None Include="include\Graph\AdjacencyMatrix.inl" />
     <None Include="include\LinearList\DoubleLinkedList.inl" />
     <None Include="include\LinearList\SequentialList.inl" />
     <None Include="include\LinearList\SingleLinkedList.inl" />
     <None Include="include\Queue\CircularQueue.inl" />
     <None Include="include\Queue\LinkedQueue.inl" />
+    <None Include="include\Set\UnionFind.inl" />
     <None Include="include\Stack\LinkedStack.inl" />
     <None Include="include\Stack\SequentialStack.inl" />
     <None Include="include\String\SequentialString.inl" />
