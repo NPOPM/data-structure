@@ -22,6 +22,9 @@
     <Filter Include="LinearList">
       <UniqueIdentifier>{2d5bfc20-a285-43c5-9298-2d0bf16c4502}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Set">
+      <UniqueIdentifier>{7df7fea5-ca1b-4688-a5e7-58e9177298bb}</UniqueIdentifier>
+    </Filter>
     <Filter Include="Stack">
       <UniqueIdentifier>{8baa0d83-46fd-45fe-ba3f-566f6d9b0fcd}</UniqueIdentifier>
     </Filter>
@@ -73,6 +76,9 @@
     </ClInclude>
     <ClInclude Include="include\Stack\SequentialStack.hpp">
       <Filter>Stack</Filter>
+    </ClInclude>
+    <ClInclude Include="include\Set\UnionFind.hpp">
+      <Filter>Set</Filter>
     </ClInclude>
     <ClInclude Include="include\String\SequentialString.hpp">
       <Filter>String</Filter>
