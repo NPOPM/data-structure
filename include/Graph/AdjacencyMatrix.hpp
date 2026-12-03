@@ -220,8 +220,9 @@ public:
 	/**
 	 * @brief 求最小生成树的总权值（Prim 算法）。
 	 * @return T 最小生成树的总权值；图不连通时返回哨兵值 no_edge。
-	 * @note 无向图才有意义；有向图上调用也只会按矩阵里的边求（结果通常无意义）。
-	 * @note 顶点数为 0 时返回 T()，顶点数为 1 时返回 T()（没有边）。
+	 * @throws std::invalid_argument 有向图时抛出：最小生成树只对无向图有定义。
+	 * @note 顶点数为 0 或 1 时返回 T()（没有边）；自环永远不会被选中。
+	 * @note 和 AdjacencyList::kruskal() 的结果必须相等，这是最好的自检测试。
 	 */
 	T prim() const;
 

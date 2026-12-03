@@ -183,12 +183,12 @@ size_t AdjacencyMatrix<T>::degree(size_t v) const {
 	check_vertex(v);
 	size_t result = 0;
 	for (size_t i = 0; i < vertex_count_; i++) {
-		if (matrix_[index_of(v, i)] != no_edge_) {
+		if (has_edge(v, i)) {
 			result++;
 		}
 	}
 	// 查自环
-	if (!directed_ && matrix_[index_of(v, v)] != no_edge_) {
+	if (!directed_ && has_edge(v, v)) {
 		result++;
 	}
 	return result;
@@ -239,7 +239,7 @@ void AdjacencyMatrix<T>::dfs(size_t start) const {
 
 		for (size_t i = vertex_count_; i > 0; i--) {
 			const size_t v = i - 1;
-			if (!visited[v] && matrix_[index_of(u, v)] != no_edge_) {
+			if (!visited[v] && has_edge(u, v)) {
 				st.push(v);
 			}
 		}
@@ -265,7 +265,7 @@ void AdjacencyMatrix<T>::bfs(size_t start) const {
 		print_vertex(u, first);
 
 		for (size_t i = 0; i < vertex_count_; i++) {
-			if (!visited[i] && matrix_[index_of(u, i)] != no_edge_) {
+			if (!visited[i] && has_edge(u, i)) {
 				q.push(i);
 				visited[i] = true;
 			}
@@ -278,6 +278,10 @@ void AdjacencyMatrix<T>::bfs(size_t start) const {
 // 求最小生成树的总权值（Prim 算法）。
 template<typename T>
 T AdjacencyMatrix<T>::prim() const {
+	if (directed_) {
+		throw std::invalid_argument("AdjacencyMatrix::prim: only defined for undirected graphs");
+	}
+
 	// 如果图中只有 0 个或 1 个结点，返回 T()
 	if (vertex_count_ <= 1) {
 		return T();
@@ -297,7 +301,7 @@ T AdjacencyMatrix<T>::prim() const {
 	visited[0] = true;
 	// 更新 min_edge
 	for (size_t i = 0; i < vertex_count_; i++) {
-		min_edge[i] = matrix_[index_of(0, i)];
+		min_edge[i] = weight(0, i);
 	}
 
 	// 循环 vertex_count_-1 次，每一次向当前树中增加一个结点f
@@ -476,7 +480,7 @@ bool AdjacencyMatrix<T>::topological_sort(size_t* order) const {
 	size_t* in_degree = new size_t[vertex_count_]();
 	for (size_t i = 0; i < vertex_count_; i++) {
 		for (size_t j = 0; j < vertex_count_; j++) {
-			if (matrix_[index_of(j, i)] != no_edge_) {
+			if (has_edge(j, i)) {
 				in_degree[i]++;
 			}
 		}
@@ -499,7 +503,7 @@ bool AdjacencyMatrix<T>::topological_sort(size_t* order) const {
 
 		// 如果 u 到 v 可达，就将 v 的入度减 1
 		for (size_t v = 0; v < vertex_count_; v++) {
-			if (matrix_[index_of(u, v)] != no_edge_) {
+			if (has_edge(u, v)) {
 				in_degree[v]--;
 
 				// 如果更新后的入度为零，入队
