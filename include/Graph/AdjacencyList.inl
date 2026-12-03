@@ -426,14 +426,11 @@ bool AdjacencyList<T>::topological_sort(size_t* order) const {
 		order[count++] = u;
 
 		// 如果 u 到 v 可达，就将 v 的入度减 1
-		for (size_t i = 0; i < vertex_count_; i++) {
-			if (has_edge(u, i)) {
-				in_degree[i]--;
-
-				// 如果更新后的入度为零，入队
-				if (in_degree[i] == 0) {
-					q.push(i);
-				}
+		for (EdgeNode* ptr = heads_[u]; ptr != nullptr; ptr = ptr->next_) {
+			in_degree[ptr->to_]--;
+			// 如果更新后的入度为零，入队
+			if (in_degree[ptr->to_] == 0) {
+				q.push(ptr->to_);
 			}
 		}
 	}
@@ -486,4 +483,105 @@ T AdjacencyList<T>::kruskal() const {
 
 	delete[] edges;
 	return (used == vertex_count_ - 1 ? result : no_edge_);
+}
+
+// 求 AOE 网的关键路径：算出事件的最早发生时间 ve 和最迟发生时间 vl。
+template<typename T>
+bool AdjacencyList<T>::critical_path(T* ve, T* vl) const {
+	// 检测 AOE 网合法性
+	if (ve == nullptr) {
+		throw std::invalid_argument("AdjacencyList::critical_path: ve mustn't be nullptr");
+	}
+	if (vl == nullptr) {
+		throw std::invalid_argument("AdjacencyList::critical_path: vl mustn't be nullptr");
+	}
+	if (!directed_) {
+		throw std::invalid_argument("AdjacencyList::critical_path: only defined for directed graphs");
+	}
+	if (vertex_count_ == 0) {
+		throw std::invalid_argument("AdjacencyList::critical_path: empty graph");
+	}
+
+	// 统计入度、出度，同时找出起点和终点
+	size_t* in_degree = new size_t[vertex_count_]();
+	size_t* out_degree = new size_t[vertex_count_]();
+	for (size_t i = 0; i < vertex_count_; i++) {
+		for (EdgeNode* ptr = heads_[i]; ptr != nullptr; ptr = ptr->next_) {
+			in_degree[ptr->to_]++;
+			out_degree[i]++;
+		}
+	}
+	size_t start = 0, last = 0;
+	size_t start_count = 0, last_count = 0;
+	for (size_t i = 0; i < vertex_count_; i++) {
+		if (in_degree[i] == 0) {
+			start = i;
+			start_count++;
+		}
+		if (out_degree[i] == 0) {
+			last = i;
+			last_count++;
+		}
+	}
+	if (start_count != 1) {
+		throw std::invalid_argument("AdjacencyList::critical_path: not one start");
+	}
+	if (last_count != 1) {
+		throw std::invalid_argument("AdjacencyList::critical_path: not one end");
+	}
+
+	// 拓扑排序
+	size_t* order = new size_t[vertex_count_];
+	CircularQueue<size_t> q(vertex_count_);
+	size_t count = 0;
+	q.push(start);
+	while (!q.empty()) {
+		const size_t u = q.front();
+		q.pop();
+		order[count++] = u;
+		for (EdgeNode* ptr = heads_[u]; ptr != nullptr; ptr = ptr->next_) {
+			in_degree[ptr->to_]--;
+			if (in_degree[ptr->to_] == 0) {
+				q.push(ptr->to_);
+			}
+		}
+	}
+	if (count != vertex_count_) {
+		// 有环，返回 false
+		delete[] in_degree;
+		delete[] out_degree;
+		delete[] order;
+		return false;
+	}
+
+	// 初始化 ve
+	for (size_t i = 0; i < vertex_count_; i++) {
+		ve[i] = T();
+	}
+	// 计算 ve
+	for (size_t i = 0; i < vertex_count_; i++) {
+		const size_t u = order[i];
+		for (EdgeNode* ptr = heads_[u]; ptr != nullptr; ptr = ptr->next_) {
+			const T candidate = ve[u] + ptr->weight_;
+			ve[ptr->to_] = ve[ptr->to_] > candidate ? ve[ptr->to_] : candidate;
+		}
+	}
+
+	// 初始化 vl
+	for (size_t i = 0; i < vertex_count_; i++) {
+		vl[i] = ve[last];
+	}
+	// 计算 vl
+	for (size_t i = vertex_count_; i > 0; i--) {
+		const size_t u = order[i - 1];
+		for (EdgeNode* ptr = heads_[u]; ptr != nullptr; ptr = ptr->next_) {
+			const T candidate = vl[ptr->to_] - ptr->weight_;
+			vl[u] = vl[u] < candidate ? vl[u] : candidate;
+		}
+	}
+
+	delete[] in_degree;
+	delete[] out_degree;
+	delete[] order;
+	return true;
 }
