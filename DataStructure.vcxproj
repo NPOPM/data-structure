@@ -137,6 +137,7 @@
     <ClInclude Include="include\Set\UnionFind.hpp" />
     <ClInclude Include="include\GeneralizedList\GeneralizedList.hpp" />
     <ClInclude Include="include\Text\AtomText.hpp" />
+    <ClInclude Include="include\Tree\AvlTree.hpp" />
     <ClInclude Include="include\Tree\BinarySearchTree.hpp" />
     <ClInclude Include="include\Tree\BinaryTree.hpp" />
     <ClInclude Include="include\LinearList\DoubleLinkedList.hpp" />

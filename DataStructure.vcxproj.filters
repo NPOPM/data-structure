@@ -56,6 +56,9 @@
     <ClInclude Include="include\Text\AtomText.hpp">
       <Filter>Text</Filter>
     </ClInclude>
+    <ClInclude Include="include\Tree\AvlTree.hpp">
+      <Filter>Tree</Filter>
+    </ClInclude>
     <ClInclude Include="include\Tree\BinarySearchTree.hpp">
       <Filter>Tree</Filter>
     </ClInclude>

@@ -430,7 +430,7 @@ void BinarySearchTree<T>::print(PrintMode mode) const {
 	std::cout << '\n';
 }
 
-// 打印闭区间[low, high] 里的所有关键字（按升序），行尾带换行。
+// 打印闭区间 [low, high] 里的所有关键字（按升序），行尾带换行。
 template<typename T>
 void BinarySearchTree<T>::print_range(const T& low, const T& high) const {
 	bool first = true;
