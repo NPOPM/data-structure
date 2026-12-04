@@ -2,11 +2,13 @@
 
 #include "Array/SparseMatrix.hpp"
 #include "GeneralizedList/GeneralizedList.hpp"
+#include "Graph/AdjacencyList.hpp"
 #include "Graph/AdjacencyMatrix.hpp"
 #include "LinearList/DoubleLinkedList.hpp"
 #include "LinearList/SingleLinkedList.hpp"
 #include "Queue/CircularQueue.hpp"
 #include "String/SequentialString.hpp"
+#include "Tree/BinarySearchTree.hpp"
 #include "Tree/BinaryTree.hpp"
 
 int main() {
@@ -483,6 +485,119 @@ int main() {
 	// 有环就没有拓扑序：加一条 3->0 的边
 	dag.add_edge(3, 0, 1);
 	std::cout << dag.topological_sort(order) << '\n'; // 0
+
+	// ---------- 邻接表 ----------
+	// 同样一张无向图，换成邻接表存：空间 O(n + m)，但"有没有边"要扫链表
+	AdjacencyList<int> list_graph(5, no_edge);
+	list_graph.add_edge(0, 1, 2);
+	list_graph.add_edge(0, 2, 3);
+	list_graph.add_edge(1, 2, 1);
+	list_graph.add_edge(1, 3, 4);
+	list_graph.add_edge(2, 3, 5);
+	list_graph.add_edge(3, 4, 6);
+
+	// 每行一个顶点，括号里是 (终点, 权值)，顺序是插入的逆序（头插法）
+	list_graph.print();
+	// 0: (2,3) (1,2)
+	// 1: (3,4) (2,1) (0,2)
+	// 2: (3,5) (1,1) (0,3)
+	// 3: (4,6) (2,5) (1,4)
+	// 4: (3,6)
+
+	std::cout << list_graph.edge_count() << ' ' << list_graph.degree(3) << '\n'; // 6 3
+
+	// 遍历：dfs 顺序和矩阵版一致，bfs 因为邻居是插入逆序而不同
+	list_graph.dfs(0); // 0 1 2 3 4
+	list_graph.bfs(0); // 0 2 1 3 4
+
+	// 最小生成树（Kruskal）：按边权排序 + 并查集判环，结果必须和 prim 相同
+	std::cout << list_graph.kruskal() << '\n'; // 13
+
+	// ---------- 关键路径（AOE 网）----------
+	// 顶点是事件、弧是活动、权是工期：v0 -> v1(6) / v2(4) / v3(5)，
+	// v1 -> v4(1)，v2 -> v4(1)，v3 -> v5(2)，v4 -> v6(9)，v5 -> v6(4)
+	AdjacencyList<int> aoe(7, no_edge, true);
+	aoe.add_edge(0, 1, 6);
+	aoe.add_edge(0, 2, 4);
+	aoe.add_edge(0, 3, 5);
+	aoe.add_edge(1, 4, 1);
+	aoe.add_edge(2, 4, 1);
+	aoe.add_edge(3, 5, 2);
+	aoe.add_edge(4, 6, 9);
+	aoe.add_edge(5, 6, 4);
+
+	int ve[7];
+	int vl[7];
+	const bool aoe_ok = aoe.critical_path(ve, vl);   // 先算，再打印
+	std::cout << aoe_ok << '\n'; // 1
+	for (int i = 0; i < 7; i++) {
+		std::cout << ve[i] << ' ';
+	}
+	std::cout << '\n'; // 0 6 4 5 7 7 16
+	for (int i = 0; i < 7; i++) {
+		std::cout << vl[i] << ' ';
+	}
+	std::cout << '\n'; // 0 6 6 10 7 12 16
+
+	// 关键活动：满足 e = ve[u] 与 l = vl[v] - w 相等的边（也就是关键路径 v0->v1->v4->v6）
+	for (size_t u = 0; u < 7; u++) {
+		for (size_t v = 0; v < 7; v++) {
+			if (aoe.has_edge(u, v) && ve[u] == vl[v] - aoe.weight(u, v)) {
+				std::cout << u << "->" << v << ' ';
+			}
+		}
+	}
+	std::cout << '\n'; // 0->1 1->4 4->6
+
+	// ==================== 二叉排序树 ====================
+	std::cout << "\n========== 二叉排序树 ==========\n";
+
+	// 中序遍历天然递增，是二叉排序树最重要的性质
+	BinarySearchTree<int> bst;
+	const int bst_values[] = { 50, 30, 70, 20, 40, 60, 80 };
+	for (int i = 0; i < 7; i++) {
+		bst.insert(bst_values[i]);
+	}
+
+	bst.print(); // 20 30 40 50 60 70 80
+	bst.print(BinarySearchTree<int>::PrintMode::Structure); // 50(30(20,40),70(60,80))
+	bst.print(BinarySearchTree<int>::PrintMode::Levelorder); // 50 30 70 20 40 60 80
+	std::cout << bst.size() << ' ' << bst.height() << '\n'; // 7 3
+
+	// 不允许重复：再插 50 返回 0（false）
+	std::cout << bst.insert(50) << '\n'; // 0
+
+	// 查找与最值
+	std::cout << bst.contains(40) << ' ' << bst.contains(45) << '\n'; // 1 0
+	int bst_min = 0;
+	int bst_max = 0;
+	bst.min(bst_min);
+	bst.max(bst_max);
+	std::cout << bst_min << ' ' << bst_max << '\n'; // 20 80
+
+	// 前驱 / 后继：value 不要求一定在树里
+	int predecessor = 0;
+	int successor = 0;
+	bst.predecessor(45, predecessor);
+	bst.successor(45, successor);
+	std::cout << predecessor << ' ' << successor << '\n'; // 40 50
+
+	// 区间查询：只访问根到区间的那几条路径，O(h + k)
+	bst.print_range(35, 65); // 40 50 60
+
+	// 删除：叶子、只有一个孩子、两个孩子（用中序后继替换）
+	bst.erase(20); // 叶子
+	bst.erase(30); // 只剩右孩子 40
+	bst.erase(70); // 两个孩子，用后继 80 替换
+	bst.print();   // 40 50 60 80
+	bst.print(BinarySearchTree<int>::PrintMode::Structure); // 50(40,80(60,))
+
+	// 按递增顺序插入会让二叉排序树退化成链：高度 = 结点数
+	BinarySearchTree<int> chain;
+	for (int i = 1; i <= 100; i++) {
+		chain.insert(i);
+	}
+	std::cout << chain.size() << ' ' << chain.height() << '\n'; // 100 100
 
 	return 0;
 }

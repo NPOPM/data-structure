@@ -352,10 +352,9 @@ void AdjacencyList<T>::dfs(size_t start) const {
 		visited[u] = true;
 		print_vertex(u, first);
 
-		for (size_t i = vertex_count_; i > 0; i--) {
-			const size_t v = i - 1;
-			if (!visited[v] && has_edge(u, v)) {
-				st.push(v);
+		for (EdgeNode* ptr = heads_[u]; ptr != nullptr; ptr = ptr->next_) {
+			if (!visited[ptr->to_]) {
+				st.push(ptr->to_);
 			}
 		}
 	}
@@ -373,15 +372,16 @@ void AdjacencyList<T>::bfs(size_t start) const {
 	bool first = true;
 
 	q.push(start);
+	visited[start] = true;
 	while (!q.empty()) {
 		const size_t u = q.front();
 		q.pop();
 		print_vertex(u, first);
 
-		for (size_t i = 0; i < vertex_count_; i++) {
-			if (!visited[i] && has_edge(u, i)) {
-				q.push(i);
-				visited[i] = true;
+		for (EdgeNode* ptr = heads_[u]; ptr != nullptr; ptr = ptr->next_) {
+			if (!visited[ptr->to_]) {
+				q.push(ptr->to_);
+				visited[ptr->to_] = true;
 			}
 		}
 	}
