@@ -163,6 +163,7 @@
     <None Include="include\Stack\LinkedStack.inl" />
     <None Include="include\Stack\SequentialStack.inl" />
     <None Include="include\String\SequentialString.inl" />
+    <None Include="include\Tree\AvlTree.inl" />
     <None Include="include\Tree\BinarySearchTree.inl" />
     <None Include="include\Tree\BinaryTree.inl" />
   </ItemGroup>

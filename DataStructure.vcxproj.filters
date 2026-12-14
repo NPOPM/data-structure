@@ -100,6 +100,12 @@
     <None Include="include\Tree\BinaryTree.inl">
       <Filter>Tree</Filter>
     </None>
+    <None Include="include\Tree\AvlTree.inl">
+      <Filter>Tree</Filter>
+    </None>
+    <None Include="include\Tree\BinarySearchTree.inl">
+      <Filter>Tree</Filter>
+    </None>
     <None Include="include\LinearList\DoubleLinkedList.inl">
       <Filter>LinearList</Filter>
     </None>
