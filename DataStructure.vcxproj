@@ -134,6 +134,8 @@
     <ClInclude Include="include\Array\SparseMatrix.hpp" />
     <ClInclude Include="include\Graph\AdjacencyList.hpp" />
     <ClInclude Include="include\Graph\AdjacencyMatrix.hpp" />
+    <ClInclude Include="include\Search\ChainedHashTable.hpp" />
+    <ClInclude Include="include\Search\OpenAddressingTable.hpp" />
     <ClInclude Include="include\Set\UnionFind.hpp" />
     <ClInclude Include="include\GeneralizedList\GeneralizedList.hpp" />
     <ClInclude Include="include\Text\AtomText.hpp" />
