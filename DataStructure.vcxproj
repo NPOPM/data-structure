@@ -141,6 +141,7 @@
     <ClInclude Include="include\Text\AtomText.hpp" />
     <ClInclude Include="include\Tree\AvlTree.hpp" />
     <ClInclude Include="include\Tree\BinarySearchTree.hpp" />
+    <ClInclude Include="include\Tree\RedBlackTree.hpp" />
     <ClInclude Include="include\Tree\BinaryTree.hpp" />
     <ClInclude Include="include\LinearList\DoubleLinkedList.hpp" />
     <ClInclude Include="include\LinearList\SequentialList.hpp" />
@@ -161,6 +162,8 @@
     <None Include="include\LinearList\SingleLinkedList.inl" />
     <None Include="include\Queue\CircularQueue.inl" />
     <None Include="include\Queue\LinkedQueue.inl" />
+    <None Include="include\Search\ChainedHashTable.inl" />
+    <None Include="include\Search\OpenAddressingTable.inl" />
     <None Include="include\Set\UnionFind.inl" />
     <None Include="include\Stack\LinkedStack.inl" />
     <None Include="include\Stack\SequentialStack.inl" />
@@ -168,6 +171,7 @@
     <None Include="include\Tree\AvlTree.inl" />
     <None Include="include\Tree\BinarySearchTree.inl" />
     <None Include="include\Tree\BinaryTree.inl" />
+    <None Include="include\Tree\RedBlackTree.inl" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

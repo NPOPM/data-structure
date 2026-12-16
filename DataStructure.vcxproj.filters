@@ -65,6 +65,9 @@
     <ClInclude Include="include\Tree\BinarySearchTree.hpp">
       <Filter>Tree</Filter>
     </ClInclude>
+    <ClInclude Include="include\Tree\RedBlackTree.hpp">
+      <Filter>Tree</Filter>
+    </ClInclude>
     <ClInclude Include="include\Tree\BinaryTree.hpp">
       <Filter>Tree</Filter>
     </ClInclude>
@@ -144,6 +147,12 @@
     </None>
     <None Include="include\Set\UnionFind.inl">
       <Filter>Set</Filter>
+    </None>
+    <None Include="include\Search\ChainedHashTable.inl">
+      <Filter>Search</Filter>
+    </None>
+    <None Include="include\Search\OpenAddressingTable.inl">
+      <Filter>Search</Filter>
     </None>
     <None Include="include\Graph\AdjacencyMatrix.inl">
       <Filter>Graph</Filter>
