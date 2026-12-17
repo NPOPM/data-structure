@@ -87,3 +87,4 @@ SetConsoleOutputCP(CP_UTF8);
 | `huffman.cpp` | 哈夫曼树与编码：小根堆贪心建树、两种 WPL 互验、编码解码往返 |
 | `tree_from_traversal.cpp` | 由"先序+中序""后序+中序"序列还原二叉树，输出括号表示法交给 core lib 验证 |
 | `search_compare.cpp` | 查找性能对比：顺序/折半/分块查找的比较次数，BST/AVL/红黑树的树高与耗时，拉链法与三种开放定址的哈希表耗时 |
+| `sort_compare.cpp` | 排序性能对比：九个排序算法在随机/已排序/逆序/全相等四种输入上的耗时（n=1000/10000），带 `std::sort` 参照 |
