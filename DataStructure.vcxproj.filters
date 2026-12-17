@@ -10,6 +10,9 @@
     <Filter Include="GeneralizedList">
       <UniqueIdentifier>{dd1525f0-c013-4493-b0a0-b1c85d6d1da7}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Sort">
+      <UniqueIdentifier>{50a2729b-e7f8-4c3b-ada0-a7db7a94434b}</UniqueIdentifier>
+    </Filter>
     <Filter Include="Text">
       <UniqueIdentifier>{28fff48b-310e-4ed9-8bca-592fc47e7ad8}</UniqueIdentifier>
     </Filter>
@@ -55,6 +58,9 @@
     </ClInclude>
     <ClInclude Include="include\GeneralizedList\GeneralizedList.hpp">
       <Filter>GeneralizedList</Filter>
+    </ClInclude>
+    <ClInclude Include="include\Sort\Sort.hpp">
+      <Filter>Sort</Filter>
     </ClInclude>
     <ClInclude Include="include\Text\AtomText.hpp">
       <Filter>Text</Filter>
@@ -118,6 +124,9 @@
     <None Include="include\Tree\BinarySearchTree.inl">
       <Filter>Tree</Filter>
     </None>
+    <None Include="include\Tree\RedBlackTree.inl">
+      <Filter>Tree</Filter>
+    </None>
     <None Include="include\LinearList\DoubleLinkedList.inl">
       <Filter>LinearList</Filter>
     </None>
@@ -144,6 +153,9 @@
     </None>
     <None Include="include\GeneralizedList\GeneralizedList.inl">
       <Filter>GeneralizedList</Filter>
+    </None>
+    <None Include="include\Sort\Sort.inl">
+      <Filter>Sort</Filter>
     </None>
     <None Include="include\Set\UnionFind.inl">
       <Filter>Set</Filter>

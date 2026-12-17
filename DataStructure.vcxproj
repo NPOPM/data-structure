@@ -138,6 +138,7 @@
     <ClInclude Include="include\Search\OpenAddressingTable.hpp" />
     <ClInclude Include="include\Set\UnionFind.hpp" />
     <ClInclude Include="include\GeneralizedList\GeneralizedList.hpp" />
+    <ClInclude Include="include\Sort\Sort.hpp" />
     <ClInclude Include="include\Text\AtomText.hpp" />
     <ClInclude Include="include\Tree\AvlTree.hpp" />
     <ClInclude Include="include\Tree\BinarySearchTree.hpp" />
@@ -164,6 +165,7 @@
     <None Include="include\Queue\LinkedQueue.inl" />
     <None Include="include\Search\ChainedHashTable.inl" />
     <None Include="include\Search\OpenAddressingTable.inl" />
+    <None Include="include\Sort\Sort.inl" />
     <None Include="include\Set\UnionFind.inl" />
     <None Include="include\Stack\LinkedStack.inl" />
     <None Include="include\Stack\SequentialStack.inl" />

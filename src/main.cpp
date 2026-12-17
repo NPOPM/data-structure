@@ -5,10 +5,20 @@
 #include "Graph/AdjacencyList.hpp"
 #include "Graph/AdjacencyMatrix.hpp"
 #include "LinearList/DoubleLinkedList.hpp"
+#include "LinearList/SequentialList.hpp"
 #include "LinearList/SingleLinkedList.hpp"
 #include "Queue/CircularQueue.hpp"
+#include "Queue/LinkedQueue.hpp"
 #include "String/SequentialString.hpp"
+#include "Search/ChainedHashTable.hpp"
+#include "Search/OpenAddressingTable.hpp"
+#include "Set/UnionFind.hpp"
+#include "Sort/Sort.hpp"
+#include "Stack/LinkedStack.hpp"
+#include "Stack/SequentialStack.hpp"
+#include "Tree/AvlTree.hpp"
 #include "Tree/BinarySearchTree.hpp"
+#include "Tree/RedBlackTree.hpp"
 #include "Tree/BinaryTree.hpp"
 
 int main() {
@@ -599,5 +609,200 @@ int main() {
 	}
 	std::cout << chain.size() << ' ' << chain.height() << '\n'; // 100 100
 
-	return 0;
-}
+	// ==================== 顺序表 ====================
+	std::cout << "\n========== 顺序表 ==========\n";
+
+	SequentialList<int> seq(5);
+	seq.print(); // []
+	std::cout << seq.empty() << ' ' << seq.full() << ' ' << seq.size() << ' '
+	          << seq.capacity() << '\n'; // 1 0 0 5
+
+	seq.push_back(10);
+	seq.push_back(20);
+	seq.push_back(30);
+	seq.print(); // [10, 20, 30]
+	seq.insert(1, 15);
+	seq.print(); // [10, 15, 20, 30]
+	std::cout << seq.at(2) << ' ' << seq[0] << ' ' << seq.find(20) << ' '
+	          << seq.find(99) << '\n'; // 20 10 2 -1
+	seq.erase(1);
+	seq.pop_back();
+	seq.print(); // [10, 20]
+
+	// ==================== 栈 ====================
+	std::cout << "\n========== 栈 ==========\n";
+
+	SequentialStack<int> sstack(3);
+	sstack.print(); // []
+	std::cout << sstack.empty() << ' ' << sstack.full() << ' ' << sstack.size()
+	          << '\n'; // 1 0 0
+	sstack.push(1);
+	sstack.push(2);
+	sstack.push(3);
+	sstack.print(); // [3, 2, 1]
+	std::cout << sstack.top() << '\n';   // 3
+	std::cout << sstack.push(4) << '\n'; // 0（满了）
+	sstack.pop();
+	std::cout << sstack.top() << '\n'; // 2
+
+	LinkedStack<int> lstack;
+	lstack.push(1);
+	lstack.push(2);
+	lstack.push(3);
+	lstack.print(); // [3, 2, 1]
+	std::cout << lstack.size() << ' ' << lstack.top() << '\n'; // 3 3
+	lstack.pop();
+	lstack.print(); // [2, 1]
+
+	// ==================== 链队列 ====================
+	std::cout << "\n========== 链队列 ==========\n";
+
+	LinkedQueue<int> lqueue;
+	lqueue.print(); // []
+	lqueue.push(1);
+	lqueue.push(2);
+	lqueue.push(3);
+	lqueue.print(); // [1, 2, 3]
+	std::cout << lqueue.front() << ' ' << lqueue.back() << ' ' << lqueue.size()
+	          << '\n'; // 1 3 3
+	lqueue.pop();
+	lqueue.push(4);
+	lqueue.print(); // [2, 3, 4]
+	while (lqueue.pop()) {
+	}
+	std::cout << lqueue.empty() << '\n'; // 1
+	std::cout << lqueue.pop() << '\n';   // 0
+
+	// ==================== 并查集 ====================
+	std::cout << "\n========== 并查集 ==========\n";
+
+	UnionFind uf(6);
+	std::cout << uf.count() << ' ' << uf.connected(0, 1) << '\n'; // 6 0
+	uf.unite(0, 1);
+	uf.unite(2, 3);
+	uf.unite(1, 3);
+	std::cout << uf.count() << ' ' << uf.connected(0, 3) << ' '
+	          << uf.connected(0, 4) << '\n'; // 3 1 0
+	std::cout << uf.size_of(0) << ' ' << uf.size_of(4) << '\n'; // 4 1
+	uf.unite(4, 5);
+	uf.unite(0, 5);
+	std::cout << uf.count() << ' ' << uf.connected(0, 5) << '\n'; // 1 1
+
+	// ==================== 平衡二叉树（AVL） ====================
+	std::cout << "\n========== 平衡二叉树（AVL） ==========\n";
+
+	AvlTree<int> avl;
+	const int avl_values[] = { 50, 30, 70, 20, 40, 60, 80 };
+	for (int i = 0; i < 7; i++) {
+		avl.insert(avl_values[i]);
+	}
+	avl.print(); // 20 30 40 50 60 70 80
+	avl.print(AvlTree<int>::PrintMode::Structure); // 50(30(20,40),70(60,80))
+	std::cout << avl.size() << ' ' << avl.height() << '\n'; // 7 3
+
+	// 递增插入：BST 退化，AVL 保持 O(log n)
+	AvlTree<int> avl_chain;
+	for (int i = 1; i <= 100; i++) {
+		avl_chain.insert(i);
+	}
+	std::cout << avl_chain.size() << ' ' << avl_chain.height() << '\n'; // 100 7
+
+	// ==================== 红黑树 ====================
+	std::cout << "\n========== 红黑树 ==========\n";
+
+	RedBlackTree<int> rbt;
+	for (int i = 0; i < 7; i++) {
+		rbt.insert(avl_values[i]);
+	}
+	rbt.print(); // 20 30 40 50 60 70 80
+	rbt.print(RedBlackTree<int>::PrintMode::Structure); // 50(30(20,40),70(60,80))
+	rbt.print(RedBlackTree<int>::PrintMode::Colored); // 50B(30B(20R,40R),70B(60R,80R))
+	std::cout << rbt.size() << ' ' << rbt.height() << '\n'; // 7 3
+	rbt.erase(20);
+	rbt.print(); // 30 40 50 60 70 80
+
+	RedBlackTree<int> rbt_chain;
+	for (int i = 1; i <= 100; i++) {
+		rbt_chain.insert(i);
+	}
+	std::cout << rbt_chain.size() << ' ' << rbt_chain.height() << '\n'; // 100 11
+
+	// ==================== 哈希表 ====================
+	std::cout << "\n========== 哈希表 ==========\n";
+
+	ChainedHashTable<int> chained(5); // 桶数取 5
+	for (int i = 0; i < 5; i++) {
+		chained.insert(i * 5 + 1); // 1 6 11 16 21 全部落进桶 1
+	}
+	chained.print();
+	std::cout << chained.size() << ' ' << chained.bucket_count() << ' '
+	          << chained.load_factor() << '\n'; // 5 5 1
+	const bool erased = chained.erase(11);
+	std::cout << erased << ' ' << chained.contains(11) << '\n'; // 1 0
+
+	OpenAddressingTable<int> open(11, OpenAddressingTable<int>::Probing::Linear);
+	for (int i = 0; i < 4; i++) {
+		open.insert(i * 11 + 5); // 5 16 27 38 全部落进槽 5
+	}
+	open.print();
+	open.erase(5);
+	open.print();
+	std::cout << open.size() << ' ' << open.capacity() << ' '
+	          << open.load_factor() << '\n'; // 3 11 0.272727
+
+	// 开放定址：放不下时用 rehash 换更大的表
+	const bool rehash_ok = open.rehash(23);      // 先算再打印，别和 capacity() 写在同一表达式里
+	std::cout << rehash_ok << ' ' << open.capacity() << ' ' << open.load_factor() << '\n'; // 1 23 0.130435
+
+	// ==================== 排序 ====================
+	std::cout << "\n========== 排序 ==========\n";
+
+	const int sort_base[] = { 49, 38, 65, 97, 76, 13, 27, 49 };
+	int sort_data[8];
+
+	for (int i = 0; i < 8; i++) { sort_data[i] = sort_base[i]; }
+	insert_sort(sort_data, 8);
+	std::cout << "insert_sort: ";
+	for (int i = 0; i < 8; i++) { std::cout << sort_data[i] << (i + 1 < 8 ? ' ' : '\n'); }
+
+	for (int i = 0; i < 8; i++) { sort_data[i] = sort_base[i]; }
+	binary_insert_sort(sort_data, 8);
+	std::cout << "binary_insert_sort: ";
+	for (int i = 0; i < 8; i++) { std::cout << sort_data[i] << (i + 1 < 8 ? ' ' : '\n'); }
+
+	for (int i = 0; i < 8; i++) { sort_data[i] = sort_base[i]; }
+	shell_sort(sort_data, 8);
+	std::cout << "shell_sort: ";
+	for (int i = 0; i < 8; i++) { std::cout << sort_data[i] << (i + 1 < 8 ? ' ' : '\n'); }
+
+	for (int i = 0; i < 8; i++) { sort_data[i] = sort_base[i]; }
+	bubble_sort(sort_data, 8);
+	std::cout << "bubble_sort: ";
+	for (int i = 0; i < 8; i++) { std::cout << sort_data[i] << (i + 1 < 8 ? ' ' : '\n'); }
+
+	for (int i = 0; i < 8; i++) { sort_data[i] = sort_base[i]; }
+	quick_sort(sort_data, 8);
+	std::cout << "quick_sort: ";
+	for (int i = 0; i < 8; i++) { std::cout << sort_data[i] << (i + 1 < 8 ? ' ' : '\n'); }
+
+	for (int i = 0; i < 8; i++) { sort_data[i] = sort_base[i]; }
+	select_sort(sort_data, 8);
+	std::cout << "select_sort: ";
+	for (int i = 0; i < 8; i++) { std::cout << sort_data[i] << (i + 1 < 8 ? ' ' : '\n'); }
+
+	for (int i = 0; i < 8; i++) { sort_data[i] = sort_base[i]; }
+	heap_sort(sort_data, 8);
+	std::cout << "heap_sort: ";
+	for (int i = 0; i < 8; i++) { std::cout << sort_data[i] << (i + 1 < 8 ? ' ' : '\n'); }
+
+	for (int i = 0; i < 8; i++) { sort_data[i] = sort_base[i]; }
+	merge_sort(sort_data, 8);
+	std::cout << "merge_sort: ";
+	for (int i = 0; i < 8; i++) { std::cout << sort_data[i] << (i + 1 < 8 ? ' ' : '\n'); }
+
+	for (int i = 0; i < 8; i++) { sort_data[i] = sort_base[i]; }
+	radix_sort(sort_data, 8);
+	std::cout << "radix_sort: ";
+	for (int i = 0; i < 8; i++) { std::cout << sort_data[i] << (i + 1 < 8 ? ' ' : '\n'); }
+
+	return 0;}
